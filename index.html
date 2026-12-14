@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0d1f">
+<meta name="description" content="سبارك باص - لعبة زحمة الأتوبيسات: حرّك الأتوبيسات ووصّل الركاب في 50 مرحلة.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Spark Bus - سبارك باص</title>
+<style>
+:root{--bg:#0a0d1f;--bg2:#0e1330;--cy:#19e0ff;--pk:#ff4fa8;--yl:#ffd23a;--vi:#7c5cff;--gn:#2be38a;--rd:#ff4d5e;--tx:#eef1ff;--mu:#9aa3c7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;overscroll-behavior:none}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.28),transparent 60%),radial-gradient(700px 500px at 0% 110%,rgba(25,224,255,.18),transparent 60%),var(--bg)}
+#app{max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.scr{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding:14px 0 18px;touch-action:pan-y}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);font-size:19px;display:grid;place-items:center;cursor:pointer}
+.pill{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-weight:800;font-size:15px}
+.logo{text-align:center;margin:22px 0 6px}
+.logo b{display:block;font-size:56px;letter-spacing:2px;font-weight:900;background:linear-gradient(90deg,var(--cy),var(--vi) 55%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(124,92,255,.55))}
+.logo span{color:var(--mu);font-size:15px}
+.brain{font-size:64px;text-align:center;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:19px;font-weight:900;color:#06091a;background:linear-gradient(90deg,var(--cy),#7be7ff);cursor:pointer;margin-top:12px;font-family:inherit;box-shadow:0 8px 24px rgba(25,224,255,.25)}
+.btn.vi{background:linear-gradient(90deg,var(--vi),#a48bff);color:#fff;box-shadow:0 8px 24px rgba(124,92,255,.3)}
+.btn.pk{background:linear-gradient(90deg,var(--pk),#ff8fc8);box-shadow:0 8px 24px rgba(255,79,168,.28)}
+.btn.gh{background:rgba(255,255,255,.07);color:var(--tx);box-shadow:none;border:1px solid rgba(255,255,255,.14)}
+.btn small{display:block;font-size:12.5px;font-weight:600;opacity:.8;margin-top:3px}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stats .card{flex:1;text-align:center;padding:10px 6px}
+.stats b{display:block;font-size:22px}.stats span{font-size:12px;color:var(--mu)}
+h2{margin:6px 0 4px;font-size:24px}
+p.mu{color:var(--mu);line-height:1.7;margin:6px 0;font-size:15px}
+ul.rules{margin:8px 0;padding:0 20px 0 0;line-height:1.9;color:var(--mu);font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(124,92,255,.2);border:1px solid rgba(124,92,255,.5);font-weight:800;font-size:14px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.tbar i{background:linear-gradient(90deg,var(--gn),var(--yl) 60%,var(--rd));transition:width .1s linear}
+.qwrap{margin-top:12px;text-align:center}
+.qtitle{font-size:19px;font-weight:800;line-height:1.55;margin:10px 4px}
+.seqrow{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:8px 0}
+.sq{min-width:46px;height:52px;padding:0 6px;border-radius:12px;display:grid;place-items:center;font-size:25px;font-weight:900;background:rgba(25,224,255,.1);border:1px solid rgba(25,224,255,.4)}
+.sq.q{background:rgba(255,79,168,.15);border-color:var(--pk);color:var(--pk)}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(270px,70vw);margin:8px auto}
+.mc svg,.rotmain svg{display:block;width:100%}
+.rotmain{width:150px;margin:8px auto}
+.stm{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:6px 14px;margin:8px 0;text-align:right}
+.stm p{margin:9px 0;font-size:18px;line-height:1.6}
+.mexpr{font-size:38px;font-weight:900;padding:18px 0;letter-spacing:1px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.c1{grid-template-columns:1fr}.opts.c2{grid-template-columns:1fr 1fr}.opts.c3{grid-template-columns:1fr 1fr 1fr}
+.opt{border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--tx);border-radius:15px;min-height:58px;padding:8px;font-size:21px;font-weight:800;cursor:pointer;font-family:inherit;display:grid;place-items:center}
+.opt svg{width:100%;max-width:84px}
+.opt:active{transform:scale(.97)}
+.opt.sel{border-color:var(--cy);background:rgba(25,224,255,.18)}
+.opt.good{border-color:var(--gn);background:rgba(43,227,138,.22)}
+.opt.bad{border-color:var(--rd);background:rgba(255,77,94,.22)}
+.opt.gone{opacity:.15;pointer-events:none}
+.hints{display:flex;gap:8px;margin-top:auto;padding-top:14px}
+.hints button{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);border-radius:12px;padding:10px 4px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer}
+.hints button[disabled]{opacity:.35}
+.mem{display:grid;gap:8px;width:min(330px,86vw);margin:16px auto}
+.mt{aspect-ratio:1;border-radius:12px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);cursor:pointer;transition:background .12s,box-shadow .12s}
+.mt.lit{background:var(--cy);box-shadow:0 0 22px var(--cy)}
+.mt.good{background:var(--gn);box-shadow:0 0 16px var(--gn)}
+.mt.bad{background:var(--rd)}
+.mt.show{background:rgba(255,210,58,.8)}
+#memMsg{color:var(--yl);font-weight:800;min-height:24px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cats button{border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--tx);border-radius:16px;padding:16px 6px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}
+.cats button b{display:block;font-size:28px;margin-bottom:4px}
+.ring{width:190px;height:190px;border-radius:50%;margin:16px auto 6px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#101745 55%,transparent 56%),conic-gradient(var(--cy),var(--vi),var(--pk),var(--cy));box-shadow:0 0 40px rgba(124,92,255,.45)}
+.ring b{font-size:64px;line-height:1;display:block}.ring small{color:var(--mu);font-weight:800}
+.rank{text-align:center;font-size:24px;font-weight:900;margin:4px 0}
+.catrow{display:grid;grid-template-columns:118px 1fr 44px;gap:8px;align-items:center;margin:9px 0;font-size:14px}
+.catrow em{font-style:normal;color:var(--mu);text-align:left;font-size:13px}
+.note{font-size:12.5px;color:var(--mu);line-height:1.7;text-align:center;margin-top:12px}
+.sqs{font-size:30px;letter-spacing:4px;text-align:center;margin:10px 0}
+#modal{position:fixed;inset:0;background:rgba(3,5,14,.78);display:none;place-items:center;z-index:9;padding:20px}
+#modal.on{display:grid}
+.mbox{width:min(380px,100%);background:#10153a;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px;max-height:84vh;overflow:auto}
+.mbox h3{margin:0 0 8px}
+.hl{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1b2150;border:1px solid rgba(255,255,255,.2);padding:10px 18px;border-radius:999px;font-weight:800;z-index:12}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{animation:pp .35s ease-out}
+@keyframes pp{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+
+.sky{height:46px;border-radius:14px 14px 0 0;overflow:hidden;margin-top:8px}
+.qrow{display:flex;align-items:center;gap:6px;margin-top:8px;min-height:50px;padding:5px 8px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.qrow .lab{font-size:11px;color:var(--mu);font-weight:800;white-space:nowrap}
+.px{width:30px;height:40px;flex:none;opacity:.95}
+.px.first{transform:scale(1.18);filter:drop-shadow(0 0 6px #fff)}
+.qmore{font-size:12px;font-weight:900;color:var(--yl);flex:none}
+.bays{display:flex;gap:8px;margin-top:8px;justify-content:center}
+.bay{position:relative;flex:1;max-width:122px;height:48px;border:2px dashed rgba(255,255,255,.2);border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.04);font-size:11px;color:var(--mu);font-weight:800}
+.bay.has{border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.bay .bb{width:92%;height:84%}
+.bay.pop{animation:bpop .22s}
+@keyframes bpop{50%{transform:scale(1.1)}}
+.leaving{position:absolute;inset:0;display:grid;place-items:center;animation:lv .45s ease-in forwards;pointer-events:none}
+.leaving .bb{width:92%;height:84%}
+@keyframes lv{to{transform:translateY(-60px);opacity:0}}
+.wait{display:flex;gap:6px;margin-top:8px;justify-content:center;align-items:center}
+.wait .lab{font-size:11px;color:var(--mu);font-weight:800;margin-inline-end:4px}
+.ws{width:34px;height:42px;border-radius:10px;border:1.5px dashed rgba(255,255,255,.22);display:grid;place-items:center;background:rgba(255,255,255,.04)}
+.ws.f{border-style:solid;border-color:rgba(255,255,255,.3)}
+.ws.pop svg{animation:bpop .22s}
+.ws svg{width:26px;height:34px}
+.ws.warn{border-color:var(--rd);background:rgba(255,77,94,.15)}
+.lot{position:relative;margin:10px auto 0;border-radius:14px;overflow:hidden;border:3px solid rgba(255,255,255,.14);touch-action:manipulation}
+.bus{position:absolute;cursor:pointer;transition:transform .45s cubic-bezier(.5,0,.9,.6)}
+.bus.shake{animation:bsh .28s}
+@keyframes bsh{25%{translate:-5px 0}75%{translate:5px 0}}
+.bus.hint{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 14px #ffd23a);animation:hl .7s infinite alternate}
+@keyframes hl{to{filter:drop-shadow(0 0 3px #fff)}}
+.tools{display:flex;gap:10px;margin-top:12px}
+.tools button{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--tx);border-radius:14px;padding:12px 4px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer}
+.tip{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(25,224,255,.12);border:1px solid rgba(25,224,255,.4);font-size:14px;line-height:1.7;text-align:center}
+.lvbadge{font-weight:900;font-size:15px;text-align:center;flex:1}
+.lvbadge small{display:block;color:var(--mu);font-size:11.5px;font-weight:700}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.item{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:16px;padding:10px;text-align:center;cursor:pointer}
+.item.on{border-color:var(--cy);background:rgba(25,224,255,.12)}
+.item .pv{height:54px;display:grid;place-items:center;margin-bottom:6px}
+.item .pv .bw{width:100px;height:50px}
+.item b{display:block;font-size:15px}.item span{font-size:12.5px;color:var(--mu);font-weight:700}
+.sw{display:flex;gap:4px;justify-content:center}.sw i{width:18px;height:18px;border-radius:50%;display:block;border:1.5px solid rgba(255,255,255,.4)}
+.tabs{display:flex;gap:8px;margin-top:8px}.tabs button{flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);font-weight:800;font-family:inherit;font-size:15px}
+.tabs button.on{background:linear-gradient(90deg,var(--cy),#7be7ff);color:#06091a;border:0}
+.lvgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.lvgrid button{padding:12px 0;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:var(--tx);font-weight:900;font-size:16px;font-family:inherit}
+.lvgrid button.cur{background:linear-gradient(90deg,var(--cy),#7be7ff);color:#06091a;border:0}
+.lvgrid button[disabled]{opacity:.3}
+.hero{height:130px;margin:12px 0 4px;border-radius:18px;overflow:hidden;position:relative}
+.hero .hb{position:absolute;left:50%;bottom:10px;width:200px;height:80px;transform:translateX(-50%);animation:drv 3s ease-in-out infinite}
+@keyframes drv{50%{transform:translateX(-46%)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<script>
+
+// ===== art.js =====
+// Spark Bus - GRAPHICS department: buses (skins), passengers, city skylines, palettes.
+
+const BJ_PALETTES = [
+  { id: 'neon', n: 'نيون', cost: 0, c: ['#ff4d5e', '#2f9bff', '#2be38a', '#ffd23a', '#a15cff', '#ff8a2b', '#ff6fc2', '#19e0ff'] },
+  { id: 'pastel', n: 'باستيل', cost: 120, c: ['#ff8fa3', '#7fb8ff', '#8ff0b8', '#ffe28a', '#c4a3ff', '#ffb98a', '#ffa8dc', '#8fefff'] },
+  { id: 'contrast', n: 'تباين عالٍ', cost: 250, c: ['#e60026', '#0050ff', '#00b050', '#ffe000', '#7a00d6', '#ff7a00', '#ff00a0', '#00d0e0'] },
+  { id: 'retro', n: 'ريترو', cost: 400, c: ['#d9534f', '#3d7ea6', '#6a994e', '#e9c46a', '#8d6a9f', '#e76f51', '#c77d9a', '#4ba3a0'] }
+];
+const BJ_SKINS = [
+  { id: 'classic', n: 'كلاسيك', cost: 0 },
+  { id: 'sport', n: 'سبورت', cost: 150 },
+  { id: 'school', n: 'مدرسة', cost: 300 },
+  { id: 'neon', n: 'نيون', cost: 500 },
+  { id: 'gold', n: 'ذهبي', prem: 1 },
+  { id: 'cosmic', n: 'كوني', prem: 1 }
+];
+const BJ_CITIES = [
+  { n: 'مدينة النيون', sky: ['#1a0b3d', '#3b1470'], ground: '#171a33', line: '#2e3566', bld: '#2a1a58', win: '#19e0ff' },
+  { n: 'مدينة الصحراء', sky: ['#5a2a12', '#d9772b'], ground: '#4a3626', line: '#7a5b3a', bld: '#8a4a1e', win: '#ffd23a' },
+  { n: 'مدينة الثلج', sky: ['#143a66', '#7ec8ff'], ground: '#2c4560', line: '#5f84a8', bld: '#315f8f', win: '#ffffff' },
+  { n: 'مدينة الجزيرة', sky: ['#0a4a4a', '#2fd1a0'], ground: '#1f4a40', line: '#3f8a76', bld: '#14705c', win: '#fff7a8' },
+  { n: 'مدينة الفضاء', sky: ['#05030f', '#2a0f55'], ground: '#161228', line: '#3b2f6a', bld: '#1e1545', win: '#ff4fa8' }
+];
+
+function bj_shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const t = amt < 0 ? 0 : 255, p = Math.abs(amt);
+  r = Math.round((t - r) * p + r); g = Math.round((t - g) * p + g); b = Math.round((t - b) * p + b);
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+
+// facing right. len = length in cells (2|3). seats: -1 plain, else 3 windows with first `seats` filled.
+function bj_busSvg(col, skin, len, seats) {
+  const w = len * 100, dark = bj_shade(col, -0.38), light = bj_shade(col, 0.32);
+  const rx = skin === 'sport' ? 34 : skin === 'school' ? 14 : 24;
+  let winCol = skin === 'sport' ? '#16204a' : skin === 'neon' ? '#7ff6ff' : skin === 'cosmic' ? '#d9b8ff' : '#cdeeff';
+  let s = '<svg viewBox="0 0 ' + w + ' 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:100%;display:block' +
+    (skin === 'neon' ? ';filter:drop-shadow(0 0 7px ' + col + ')' : '') + '">';
+  // wheels
+  [[26, 6], [26, 84], [w - 78, 6], [w - 78, 84]].forEach(function (p) { s += '<rect x="' + p[0] + '" y="' + p[1] + '" width="30" height="10" rx="4" fill="#0b0d1c"/>'; });
+  // body
+  s += '<rect x="5" y="12" width="' + (w - 10) + '" height="76" rx="' + rx + '" fill="' + col + '" stroke="' + dark + '" stroke-width="3"/>';
+  s += '<rect x="9" y="15" width="' + (w - 18) + '" height="22" rx="' + Math.max(8, rx - 8) + '" fill="' + light + '" opacity=".55"/>';
+  if (skin === 'sport') s += '<rect x="14" y="44" width="' + (w - 70) + '" height="6" fill="#fff" opacity=".9"/><rect x="14" y="54" width="' + (w - 70) + '" height="3" fill="#fff" opacity=".8"/>';
+  if (skin === 'school') s += '<rect x="9" y="66" width="' + (w - 18) + '" height="12" fill="#14172e" opacity=".85"/>';
+  if (skin === 'gold') s += '<rect x="5" y="12" width="' + (w - 10) + '" height="76" rx="' + rx + '" fill="none" stroke="#ffd23a" stroke-width="5"/><rect x="' + (w - 20) + '" y="30" width="10" height="40" rx="4" fill="#ffd23a"/>';
+  if (skin === 'cosmic') for (let i = 0; i < len * 4; i++) s += '<circle cx="' + (18 + (i * 53) % (w - 60)) + '" cy="' + (62 + (i * 29) % 22) + '" r="' + (1.6 + (i % 3)) + '" fill="#fff" opacity=".85"/>';
+  // windows
+  const x0 = 24, x1 = w - 52;
+  if (seats >= 0) {
+    const gap = 8, ww = (x1 - x0 - gap * 2) / 3;
+    for (let i = 0; i < 3; i++) {
+      const x = x0 + i * (ww + gap);
+      s += '<rect x="' + x + '" y="30" width="' + ww + '" height="28" rx="7" fill="' + (i < seats ? '#ffffff' : winCol) + '" stroke="' + dark + '" stroke-width="2" opacity="' + (i < seats ? 1 : .75) + '"/>';
+      if (i < seats) s += '<circle cx="' + (x + ww / 2) + '" cy="40" r="7" fill="' + dark + '"/><rect x="' + (x + ww / 2 - 9) + '" y="46" width="18" height="12" rx="5" fill="' + col + '"/>';
+    }
+  } else {
+    const k = len === 2 ? 3 : 5, gap = 7, ww = (x1 - x0 - gap * (k - 1)) / k;
+    for (let i = 0; i < k; i++) s += '<rect x="' + (x0 + i * (ww + gap)) + '" y="30" width="' + ww + '" height="28" rx="7" fill="' + winCol + '" stroke="' + dark + '" stroke-width="2" opacity=".9"/>';
+  }
+  // windshield + lights
+  s += '<path d="M' + (w - 46) + ' 28 L' + (w - 16) + ' 34 Q' + (w - 10) + ' 50 ' + (w - 16) + ' 66 L' + (w - 46) + ' 72 Z" fill="' + winCol + '" stroke="' + dark + '" stroke-width="2.5"/>';
+  s += '<circle cx="' + (w - 9) + '" cy="24" r="5" fill="#fff6a8"/><circle cx="' + (w - 9) + '" cy="76" r="5" fill="#fff6a8"/>';
+  s += '<circle cx="11" cy="24" r="4" fill="#ff3b3b"/><circle cx="11" cy="76" r="4" fill="#ff3b3b"/>';
+  return s + '</svg>';
+}
+
+function bj_paxSvg(col) {
+  return '<svg viewBox="0 0 40 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block"><rect x="7" y="26" width="26" height="24" rx="10" fill="' + col + '" stroke="' + bj_shade(col, -0.4) + '" stroke-width="2"/><circle cx="20" cy="15" r="10" fill="#ffd9b8" stroke="#c99a76" stroke-width="1.5"/><circle cx="16.5" cy="14" r="1.6" fill="#222"/><circle cx="23.5" cy="14" r="1.6" fill="#222"/><path d="M16 19 Q20 22 24 19" stroke="#222" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
+}
+
+function bj_skylineSvg(city, seed) {
+  const C = BJ_CITIES[city % BJ_CITIES.length];
+  let a = (seed * 9301 + 49297) >>> 0;
+  function r() { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }
+  let s = '<svg viewBox="0 0 400 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">';
+  let x = 0;
+  while (x < 400) {
+    const w = 22 + r() * 30, h = 20 + r() * 46;
+    s += '<rect x="' + x + '" y="' + (70 - h) + '" width="' + (w - 2) + '" height="' + h + '" fill="' + C.bld + '"/>';
+    for (let wy = 70 - h + 6; wy < 64; wy += 9) for (let wx = x + 4; wx < x + w - 8; wx += 8) if (r() < 0.45) s += '<rect x="' + wx + '" y="' + wy + '" width="3.5" height="4.5" fill="' + C.win + '" opacity=".85"/>';
+    x += w;
+  }
+  return s + '</svg>';
+}
+
+// ===== levels.js =====
+// Spark Bus - LEVEL department: generator (always solvable), state machine, solver/hint.
+
+function bj_rng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function bj_params(lv) {
+  const n = Math.min(16, 4 + Math.floor((lv - 1) * 0.25));
+  return {
+    n: n,
+    C: lv < 4 ? 4 : lv < 12 ? 5 : lv < 28 ? 6 : 7,
+    R: lv < 4 ? 5 : lv < 12 ? 6 : lv < 28 ? 7 : 8,
+    k: Math.min(n, Math.min(8, 3 + Math.floor((lv - 1) / 5))),
+    B: lv >= 48 ? 2 : 3,
+    W: lv < 6 ? 7 : lv < 12 ? 6 : lv < 22 ? 5 : 4,
+    spread: Math.min(3 * n, 2 + Math.floor(lv * 0.9)),
+    greedy: Math.min(0.97, 0.15 + lv / 40)
+  };
+}
+function bj_cellsOf(b) {
+  const out = [];
+  for (let i = 0; i < b.len; i++) out.push(b.hor ? [b.r, b.c + i] : [b.r + i, b.c]);
+  return out;
+}
+function bj_pathOf(b, R, C) {
+  const out = [];
+  if (b.hor) {
+    if (b.dir > 0) for (let c = b.c + b.len; c < C; c++) out.push([b.r, c]);
+    else for (let c = b.c - 1; c >= 0; c--) out.push([b.r, c]);
+  } else {
+    if (b.dir > 0) for (let r = b.r + b.len; r < R; r++) out.push([r, b.c]);
+    else for (let r = b.r - 1; r >= 0; r--) out.push([r, b.c]);
+  }
+  return out;
+}
+function bj_layout(P, rng, greedyOn) {
+  const R = P.R, C = P.C, placed = [], occ = {};
+  for (let i = 0; i < P.n; i++) {
+    const cand = [];
+    for (let len = 2; len <= 3; len++) for (let hor = 0; hor < 2; hor++) for (let dir = -1; dir <= 1; dir += 2) {
+      const maxr = hor ? R : R - len + 1, maxc = hor ? C - len + 1 : C;
+      for (let r = 0; r < maxr; r++) for (let c = 0; c < maxc; c++) {
+        const b = { r: r, c: c, len: len, hor: !!hor, dir: dir };
+        const cells = bj_cellsOf(b);
+        if (cells.some(function (p) { return occ[p[0] * 100 + p[1]] !== undefined; })) continue;
+        const path = bj_pathOf(b, R, C);
+        if (path.some(function (p) { return occ[p[0] * 100 + p[1]] !== undefined; })) continue;
+        let score = 0;
+        placed.forEach(function (o) {
+          if (bj_pathOf(o, R, C).some(function (p) { return cells.some(function (q) { return q[0] === p[0] && q[1] === p[1]; }); })) score++;
+        });
+        cand.push({ b: b, score: score + rng() * 0.9 });
+      }
+    }
+    if (!cand.length) break;
+    cand.sort(function (x, y) { return y.score - x.score; });
+    let pick;
+    if (rng() < greedyOn) pick = cand[Math.min(cand.length - 1, Math.floor(rng() * Math.min(4, cand.length)))];
+    else pick = cand[Math.floor(rng() * cand.length)];
+    pick.b.id = i; placed.push(pick.b);
+    bj_cellsOf(pick.b).forEach(function (p) { occ[p[0] * 100 + p[1]] = i; });
+  }
+  return placed;
+}
+function bj_finishLevel(P, buses, rng, spread, pal) {
+  const n = buses.length, R = P.R, C = P.C;
+  const ks = Math.min(P.k, n), cols = [];
+  for (let i = 0; i < n; i++) cols.push(i % ks);
+  // shuffle colours
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = cols[i]; cols[i] = cols[j]; cols[j] = t; }
+  buses.forEach(function (b, i) { b.color = cols[i]; });
+  // blockers (static): buses whose cells lie on my path
+  const blk = [];
+  buses.forEach(function (b) {
+    const path = bj_pathOf(b, R, C); let m = 0;
+    buses.forEach(function (o) {
+      if (o.id === b.id) return;
+      if (bj_cellsOf(o).some(function (q) { return path.some(function (p) { return p[0] === q[0] && p[1] === q[1]; }); })) m |= (1 << o.id);
+    });
+    blk.push(m);
+  });
+  // intended exit order = reverse placement order
+  const q = [];
+  for (let i = n - 1; i >= 0; i--) for (let s = 0; s < 3; s++) q.push(buses[i].color);
+  const swaps = Math.floor(q.length * 1.3);
+  for (let t = 0; t < swaps && spread > 0; t++) {
+    const i = Math.floor(rng() * q.length), j = Math.max(0, Math.min(q.length - 1, i + Math.floor((rng() - 0.5) * 2 * spread)));
+    const x = q[i]; q[i] = q[j]; q[j] = x;
+  }
+  return { R: R, C: C, n: n, buses: buses, blk: blk, q: q, B: P.B, W: P.W };
+}
+function bj_newState(L) {
+  const bays = []; for (let i = 0; i < L.B; i++) bays.push(null);
+  return { L: L, exited: 0, qi: 0, wait: [], bays: bays, B: L.B, W: L.W, done: 0, q: L.q };
+}
+function bj_clone(S) {
+  return { L: S.L, exited: S.exited, qi: S.qi, wait: S.wait.slice(), bays: S.bays.map(function (b) { return b ? { id: b.id, col: b.col, n: b.n } : null; }), B: S.B, W: S.W, done: S.done, q: S.q };
+}
+function bj_bayFor(S, col) {
+  for (let b = 0; b < S.B; b++) { const x = S.bays[b]; if (x && x.col === col && x.n < 3) return b; }
+  return -1;
+}
+function bj_step(S) {
+  for (let b = 0; b < S.B; b++) { const x = S.bays[b]; if (x && x.n >= 3) { S.bays[b] = null; S.done++; return { t: 'depart', bay: b, id: x.id, col: x.col }; } }
+  for (let i = 0; i < S.wait.length; i++) {
+    const b = bj_bayFor(S, S.wait[i]);
+    if (b >= 0) { const col = S.wait[i]; S.wait.splice(i, 1); S.bays[b].n++; return { t: 'wboard', bay: b, col: col, slot: i }; }
+  }
+  if (S.qi < S.q.length) {
+    const col = S.q[S.qi], b = bj_bayFor(S, col);
+    if (b >= 0) { S.qi++; S.bays[b].n++; return { t: 'board', bay: b, col: col }; }
+    if (S.wait.length < S.W) { S.qi++; S.wait.push(col); return { t: 'wait', col: col }; }
+  }
+  return null;
+}
+function bj_isFree(S, id) {
+  return !((S.exited >> id) & 1) && (S.exited & S.L.blk[id]) === S.L.blk[id];
+}
+function bj_freeBuses(S) {
+  const out = []; for (let i = 0; i < S.L.n; i++) if (bj_isFree(S, i)) out.push(i); return out;
+}
+function bj_freeBays(S) { let c = 0; S.bays.forEach(function (b) { if (!b) c++; }); return c; }
+function bj_dock(S, id) {
+  const idx = S.bays.indexOf(null);
+  S.bays[idx] = { id: id, col: S.L.buses[id].color, n: 0 };
+  S.exited |= (1 << id);
+}
+// 'win' | 'lose' | 'play'  (call after bj_step returned null)
+function bj_status(S) {
+  if (S.done === S.L.n) return 'win';
+  if (bj_freeBays(S) > 0 && bj_freeBuses(S).length > 0) return 'play';
+  return 'lose';
+}
+function bj_solve(S0, cap) {
+  const memo = {}; let nodes = 0, over = false;
+  function key(S) {
+    return S.exited + '|' + S.qi + '|' + S.wait.slice().sort().join('') + '|' + S.bays.map(function (b) { return b ? b.col + '.' + b.n : '-'; }).sort().join(',');
+  }
+  function rec(S) {
+    while (bj_step(S));
+    if (S.done === S.L.n) return [];
+    if (bj_status(S) === 'lose') return null;
+    const k = key(S); if (memo[k]) return null; memo[k] = 1;
+    if (++nodes > cap) { over = true; return null; }
+    const c = bj_freeBuses(S);
+    const soon = function (col) {
+      if (S.wait.indexOf(col) >= 0) return -1;
+      for (let i = S.qi; i < S.q.length; i++) if (S.q[i] === col) return i - S.qi;
+      return 999;
+    };
+    c.sort(function (a, b) { return soon(S.L.buses[a].color) - soon(S.L.buses[b].color); });
+    for (let i = 0; i < c.length; i++) {
+      const S2 = bj_clone(S); bj_dock(S2, c[i]);
+      const r = rec(S2);
+      if (r) { r.unshift(c[i]); return r; }
+      if (over) return null;
+    }
+    return null;
+  }
+  const r = rec(bj_clone(S0));
+  return r;
+}
+const BJ_CACHE = {};
+function bj_gen(lv) {
+  if (BJ_CACHE[lv]) return BJ_CACHE[lv];
+  const P0 = bj_params(lv);
+  for (let attempt = 0; attempt < 60; attempt++) {
+    const rng = bj_rng(lv * 7919 + attempt * 104729 + 17);
+    const P = Object.assign({}, P0);
+    if (attempt > 25) P.B = 3;
+    const spread = Math.max(0, Math.round(P.spread * Math.pow(0.88, attempt)));
+    const buses = bj_layout(P, rng, attempt > 40 ? 0.2 : P.greedy);
+    if (buses.length < Math.max(3, P.n - 2)) continue;
+    const L = bj_finishLevel(P, buses, rng, spread);
+    const sol = bj_solve(bj_newState(L), 25000);
+    if (sol) { L.lv = lv; L.sol = sol; BJ_CACHE[lv] = L; return L; }
+  }
+  // fallback: tiny easy level
+  const rng = bj_rng(lv + 1), P = { n: 4, C: 4, R: 5, k: 3, B: 3, W: 7, spread: 0, greedy: 0.1 };
+  for (let a = 0; a < 50; a++) {
+    const L = bj_finishLevel(P, bj_layout(P, bj_rng(lv * 31 + a), 0.1), bj_rng(lv + a), 0);
+    const sol = bj_solve(bj_newState(L), 25000);
+    if (sol) { L.lv = lv; L.sol = sol; BJ_CACHE[lv] = L; return L; }
+  }
+  return null;
+}
+
+// ===== audio.js =====
+// Spark Bus - SOUND department: tiny WebAudio blips.
+const BJA = { ctx: null, on: true };
+function bja_ctx() {
+  if (!BJA.ctx) { try { BJA.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { BJA.ctx = null; } }
+  if (BJA.ctx && BJA.ctx.state === 'suspended') BJA.ctx.resume();
+  return BJA.ctx;
+}
+function bja_tone(f, t0, dur, type, vol) {
+  const c = bja_ctx(); if (!c || !BJA.on) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine'; o.frequency.value = f;
+  const t = c.currentTime + t0;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+function bja_click() { bja_tone(520, 0, 0.06, 'triangle', 0.08); }
+function bja_ok() { bja_tone(660, 0, 0.12, 'sine', 0.13); bja_tone(880, 0.09, 0.18, 'sine', 0.13); }
+function bja_bad() { bja_tone(190, 0, 0.22, 'sawtooth', 0.09); bja_tone(150, 0.12, 0.25, 'sawtooth', 0.09); }
+function bja_tick() { bja_tone(900, 0, 0.04, 'square', 0.04); }
+function bja_coin() { bja_tone(1100, 0, 0.07, 'square', 0.06); bja_tone(1500, 0.06, 0.1, 'square', 0.06); }
+function bja_fan() { [523, 659, 784, 1047].forEach(function (f, i) { bja_tone(f, i * 0.13, 0.3, 'triangle', 0.14); }); }
+function bja_flash() { bja_tone(740, 0, 0.18, 'sine', 0.1); }
+function bja_depart() { bja_tone(330, 0, 0.1, 'triangle', 0.1); bja_tone(494, 0.08, 0.12, 'triangle', 0.1); bja_tone(660, 0.16, 0.2, 'triangle', 0.1); }
+function bja_honk() { bja_tone(240, 0, 0.12, 'square', 0.06); bja_tone(300, 0.02, 0.12, 'square', 0.05); }
+function bja_blocked() { bja_tone(140, 0, 0.12, 'sawtooth', 0.08); }
+function bja_pop() { bja_tone(700, 0, 0.05, 'sine', 0.07); }
+
+// ===== game.js =====
+// Spark Bus - PROGRAMMER department: screens, shop, daily reward, play loop.
+function bjLd(k, d) { try { const v = localStorage.getItem('sparkbus_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+function bjSv(k, v) { try { localStorage.setItem('sparkbus_' + k, JSON.stringify(v)); } catch (e) { } }
+const BJS = {
+  coins: bjLd('coins', 0), lvl: bjLd('lvl', 1), skin: bjLd('skin', 'classic'), skins: bjLd('skins', ['classic']),
+  pal: bjLd('pal', 'neon'), pals: bjLd('pals', ['neon']), reward: bjLd('reward', ''), snd: bjLd('snd', true), tip1: bjLd('tip1', 0), tip2: bjLd('tip2', 0), tip3: bjLd('tip3', 0)
+};
+const BJ_TESTPREM = /[?&]premium/.test(location.search);
+BJA.on = BJS.snd;
+let BJG = null;
+function bjSave(k) { bjSv(k, BJS[k]); }
+function bjEl(id) { return document.getElementById(id); }
+function bjToday() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function bjScr(h) { bjEl('app').innerHTML = '<div class="scr pop">' + h + '</div>'; }
+function bjToast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1600); }
+function bjModal(h) { const m = bjEl('modal'); m.innerHTML = '<div class="mbox">' + h + '</div>'; m.classList.add('on'); }
+function bjClose() { bjEl('modal').classList.remove('on'); }
+function bjCol(i) { const p = BJ_PALETTES.filter(function (x) { return x.id === BJS.pal; })[0] || BJ_PALETTES[0]; return p.c[i % p.c.length]; }
+function bjCity(lv) { return Math.floor((lv - 1) / 10) % BJ_CITIES.length; }
+function bjStop() { if (BJG) BJG.dead = true; BJG = null; }
+
+// ---------- home ----------
+function bjHome() {
+  bjStop(); bjClose();
+  const lv = BJS.lvl, city = BJ_CITIES[bjCity(lv)], canReward = BJS.reward !== bjToday();
+  
+  bjScr('<div class="top"><div class="pill">🪙 ' + BJS.coins + '</div><div class="row" style="flex:none;gap:8px"><div class="ib" onclick="bjLevels()">🗺️</div><div class="ib" onclick="bjSound()" id="sndb">' + (BJS.snd ? '🔊' : '🔇') + '</div></div></div>' +
+    '<div class="logo"><b>SPARK BUS</b><span>فُكّ الزحمة ووصّل الركاب</span></div>' +
+    '<div class="hero" style="background:linear-gradient(' + city.sky[0] + ',' + city.sky[1] + ')"><div style="position:absolute;left:0;right:0;top:40px;height:70px">' + bj_skylineSvg(bjCity(lv), 5) + '</div>' +
+    '<div style="position:absolute;left:0;right:0;bottom:0;height:34px;background:' + city.ground + '"></div><div class="hb">' + bj_busSvg(bjCol(0), BJS.skin, 2, -1) + '</div></div>' +
+    '<p class="mu" style="text-align:center;margin:2px">' + city.n + '</p>' +
+    '<button class="btn" onclick="bjPlay(' + lv + ')">▶ العب - المرحلة ' + lv + '</button>' +
+    '<div class="row"><button class="btn vi" onclick="bjShop(\'skins\')">🚌 المتجر<small>أتوبيسات وألوان</small></button>' +
+    (canReward ? '<button class="btn pk" onclick="bjReward()">🎁 مكافأة اليوم<small>+30 عملة</small></button>' : '<button class="btn gh" disabled>🎁 تم استلامها<small>ارجع بكرة</small></button>') + '</div>' +
+    '<p class="note">50 مرحلة في 5 مدن. كل مدينة 10 مراحل.</p>');
+}
+function bjSound() { BJS.snd = !BJS.snd; BJA.on = BJS.snd; bjSave('snd'); bjEl('sndb').textContent = BJS.snd ? '🔊' : '🔇'; bja_click(); }
+function bjReward() { BJS.coins += 30; BJS.reward = bjToday(); bjSave('coins'); bjSave('reward'); bja_coin(); bjHome(); bjToast('+30 عملة 🎁'); }
+function bjLevels() {
+  const max = BJS.lvl; let h = '<h3>اختر مرحلة</h3><div class="lvgrid">';
+  const top = Math.max(50, max);
+  for (let i = 1; i <= top; i++) h += '<button ' + (i > max ? 'disabled ' : '') + (i === max ? 'class="cur" ' : '') + 'onclick="bjPlay(' + i + ')">' + i + '</button>';
+  bjModal(h + '</div><button class="btn gh" onclick="bjClose()">إغلاق</button>');
+}
+
+// ---------- shop ----------
+function bjOwned(kind, it) {
+  if (it.prem) return BJ_TESTPREM || (kind === 'skins' ? BJS.skins : BJS.pals).indexOf(it.id) >= 0;
+  return (kind === 'skins' ? BJS.skins : BJS.pals).indexOf(it.id) >= 0 || !it.cost;
+}
+function bjShop(tab) {
+  const isS = tab === 'skins', list = isS ? BJ_SKINS : BJ_PALETTES, cur = isS ? BJS.skin : BJS.pal;
+  let h = '<div class="top"><div class="ib" onclick="bjHome()">✕</div><div class="pill">🪙 ' + BJS.coins + '</div></div><h2>🚌 المتجر</h2>' +
+    '<div class="tabs"><button class="' + (isS ? 'on' : '') + '" onclick="bjShop(\'skins\')">الأتوبيسات</button><button class="' + (!isS ? 'on' : '') + '" onclick="bjShop(\'pals\')">الألوان</button></div><div class="shop">';
+  list.forEach(function (it) {
+    const own = bjOwned(tab, it);
+    const status = own ? (cur === it.id ? 'مستخدم ✓' : 'اختيار') : it.prem ? '⭐ مميز - بعد النشر' : '🪙 ' + it.cost;
+    h += '<div class="item ' + (cur === it.id ? 'on' : '') + '" onclick="bjBuy(\'' + tab + '\',\'' + it.id + '\')"><div class="pv">' +
+      (isS ? '<div class="bw">' + bj_busSvg(bjCol(1), it.id, 2, -1) + '</div>' : '<div class="sw">' + it.c.slice(0, 5).map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</div>') +
+      '</div><b>' + it.n + '</b><span>' + status + '</span></div>';
+  });
+  bjScr(h + '</div><p class="note">الأتوبيسات المميزة هتتفتح بفلوس حقيقية بعد النشر على جوجل بلاي.</p>');
+}
+function bjBuy(tab, id) {
+  const isS = tab === 'skins', list = isS ? BJ_SKINS : BJ_PALETTES, it = list.filter(function (x) { return x.id === id; })[0], owned = isS ? BJS.skins : BJS.pals;
+  if (!bjOwned(tab, it)) {
+    if (it.prem) { bjToast('بتتفتح بعد النشر على جوجل بلاي'); return; }
+    if (BJS.coins < it.cost) { bja_blocked(); bjToast('عملاتك مش كفاية'); return; }
+    BJS.coins -= it.cost; owned.push(id); bjSave('coins'); bjSave(isS ? 'skins' : 'pals'); bja_coin();
+  }
+  if (isS) BJS.skin = id; else BJS.pal = id; bjSave(isS ? 'skin' : 'pal'); bja_click(); bjShop(tab);
+}
+
+// ---------- play ----------
+const BJ_TIPS = {
+  1: '👆 اضغط على أتوبيس عشان يخرج من الزحمة. الركاب بيركبوا الأتوبيس اللي لونه زي لونهم.',
+  2: '🚧 الأتوبيس اللي قدامه أتوبيس تاني مش هيتحرك. اخرج الأول اللي في الطريق.',
+  3: '⏳ الراكب اللي ملقاش أتوبيس بيستنى في الصف. لو الصف اتملا بتخسر!'
+};
+function bjPlay(lv) {
+  bjClose(); bjStop();
+  const L = bj_gen(lv); if (!L) { bjToast('حصلت مشكلة في المرحلة'); return; }
+  BJG = { lv: lv, L: L, S: bj_newState(L), busy: false, over: false, earned: 0, hint: -1, last: null, dead: false, hintsUsed: 0 };
+  bjRender();
+}
+function bjRender() {
+  const G = BJG; if (!G || G.dead) return;
+  const S = G.S, L = G.L, city = BJ_CITIES[bjCity(G.lv)];
+  const aw = Math.min(window.innerWidth, 480) - 32, ah = window.innerHeight - 370;
+  const s = Math.max(30, Math.min(62, Math.floor(Math.min(aw / L.C, ah / L.R))));
+  let h = '<div class="top"><div class="ib" onclick="bjHome()">✕</div><div class="lvbadge">المرحلة ' + G.lv + '<small>' + city.n + '</small></div><div class="pill">🪙 ' + BJS.coins + '</div></div>';
+  h += '<div class="sky" style="background:linear-gradient(' + city.sky[0] + ',' + city.sky[1] + ')">' + bj_skylineSvg(bjCity(G.lv), G.lv) + '</div>';
+  // queue
+  const left = S.q.length - S.qi;
+  h += '<div class="qrow" dir="ltr"><span class="lab">الدور ▶</span>';
+  for (let i = 0; i < Math.min(9, left); i++) h += '<div class="px' + (i === 0 ? ' first' : '') + '">' + bj_paxSvg(bjCol(S.q[S.qi + i])) + '</div>';
+  if (left > 9) h += '<span class="qmore">+' + (left - 9) + '</span>';
+  if (!left) h += '<span class="lab">الدور فاضي</span>';
+  h += '</div>';
+  // bays
+  h += '<div class="bays" dir="ltr">';
+  for (let b = 0; b < S.B; b++) {
+    const x = S.bays[b], ev = G.last, pop = ev && ev.bay === b && (ev.t === 'board' || ev.t === 'wboard');
+    if (x) h += '<div class="bay has' + (pop ? ' pop' : '') + '"><div class="bb">' + bj_busSvg(bjCol(x.col), BJS.skin, 2, x.n) + '</div></div>';
+    else if (ev && ev.t === 'depart' && ev.bay === b) h += '<div class="bay"><div class="leaving"><div class="bb">' + bj_busSvg(bjCol(ev.col), BJS.skin, 2, 3) + '</div></div></div>';
+    else h += '<div class="bay">محطة</div>';
+  }
+  h += '</div>';
+  // waiting
+  h += '<div class="wait" dir="ltr"><span class="lab">الانتظار</span>';
+  for (let i = 0; i < S.W; i++) {
+    const c = S.wait[i], full = S.wait.length >= S.W;
+    h += '<div class="ws' + (c !== undefined ? ' f' : '') + (full ? ' warn' : '') + (G.last && G.last.t === 'wait' && i === S.wait.length - 1 ? ' pop' : '') + '">' + (c !== undefined ? bj_paxSvg(bjCol(c)) : '') + '</div>';
+  }
+  h += '</div>';
+  // lot
+  h += '<div class="lot" style="width:' + (L.C * s) + 'px;height:' + (L.R * s) + 'px;background:' + city.ground + ';background-image:linear-gradient(' + city.line + '33 1px,transparent 1px),linear-gradient(90deg,' + city.line + '33 1px,transparent 1px);background-size:' + s + 'px ' + s + 'px">';
+  L.buses.forEach(function (b) {
+    if ((S.exited >> b.id) & 1) return;
+    const bw = b.len * s, cx = b.hor ? (b.c + b.len / 2) * s : (b.c + 0.5) * s, cy = b.hor ? (b.r + 0.5) * s : (b.r + b.len / 2) * s;
+    const deg = b.hor ? (b.dir > 0 ? 0 : 180) : (b.dir > 0 ? 90 : 270);
+    h += '<div class="bus' + (G.hint === b.id ? ' hint' : '') + '" id="bus' + b.id + '" onclick="bjTap(' + b.id + ')" style="left:' + (cx - bw / 2) + 'px;top:' + (cy - s / 2) + 'px;width:' + bw + 'px;height:' + s + 'px;transform:rotate(' + deg + 'deg)">' + bj_busSvg(bjCol(b.color), BJS.skin, b.len, -1) + '</div>';
+  });
+  h += '</div>';
+  if (BJ_TIPS[G.lv] && !BJS['tip' + G.lv]) h += '<div class="tip">' + BJ_TIPS[G.lv] + '</div>';
+  h += '<div class="tools"><button onclick="bjPlay(' + G.lv + ')">🔄 إعادة</button><button onclick="bjHint()">💡 تلميح · 20 🪙</button></div>';
+  bjScr(h);
+  G.s = s;
+}
+function bjTap(id) {
+  const G = BJG; if (!G || G.busy || G.over) return;
+  const S = G.S, el = bjEl('bus' + id);
+  if (BJ_TIPS[G.lv]) BJS['tip' + G.lv] = 1;
+  if (!bj_isFree(S, id)) { bja_blocked(); if (el) { el.classList.add('shake'); setTimeout(function () { el && el.classList.remove('shake'); }, 300); } return; }
+  if (bj_freeBays(S) === 0) { bja_blocked(); bjToast('المحطة ممتلئة'); return; }
+  G.busy = true; G.hint = -1; bja_honk();
+  const b = G.L.buses[id], s = G.s, L = G.L;
+  let dx = 0, dy = 0;
+  if (b.hor) dx = b.dir > 0 ? (L.C - b.c) * s + 10 : -(b.c + b.len) * s - 10;
+  else dy = b.dir > 0 ? (L.R - b.r) * s + 10 : -(b.r + b.len) * s - 10;
+  const deg = b.hor ? (b.dir > 0 ? 0 : 180) : (b.dir > 0 ? 90 : 270);
+  if (el) el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + deg + 'deg)';
+  setTimeout(function () {
+    if (!BJG || BJG !== G) return;
+    bj_dock(S, id); G.last = null; bjRender(); bjRun();
+  }, 460);
+}
+function bjRun() {
+  const G = BJG; if (!G || G.dead) return;
+  const ev = bj_step(G.S);
+  if (ev) {
+    G.last = ev;
+    if (ev.t === 'depart') { G.earned += 2; bja_depart(); } else if (ev.t === 'wait') bja_pop(); else bja_click();
+    bjRender();
+    setTimeout(bjRun, ev.t === 'depart' ? 420 : 170);
+    return;
+  }
+  G.last = null;
+  const st = bj_status(G.S);
+  if (st === 'win') { bjRender(); setTimeout(bjWin, 300); }
+  else if (st === 'lose') { bjRender(); setTimeout(bjLose, 450); }
+  else { G.busy = false; bjRender(); }
+}
+function bjHint() {
+  const G = BJG; if (!G || G.busy || G.over) return;
+  if (BJS.coins < 20) { bja_blocked(); bjToast('عملاتك مش كفاية'); return; }
+  const sol = bj_solve(G.S, 25000);
+  if (!sol || !sol.length) { bjToast('الوضع ده مالوش حل. اضغط إعادة'); return; }
+  BJS.coins -= 20; bjSave('coins'); G.hint = sol[0]; bja_coin(); bjRender();
+}
+function bjWin() {
+  const G = BJG; if (!G) return; G.over = true; bja_fan();
+  const reward = 10 + G.earned + Math.floor(G.lv / 10) * 5;
+  BJS.coins += reward; if (G.lv >= BJS.lvl) BJS.lvl = G.lv + 1;
+  bjSave('coins'); bjSave('lvl'); ['tip1', 'tip2', 'tip3'].forEach(function (k) { if (BJS[k]) bjSv(k, 1); });
+  const next = G.lv + 1, newCity = bjCity(next) !== bjCity(G.lv);
+  bjModal('<h3 style="text-align:center;font-size:26px">🎉 أحسنت!</h3><p class="mu" style="text-align:center">المرحلة ' + G.lv + ' خلصت<br><b style="color:var(--yl);font-size:22px">+' + reward + ' 🪙</b>' +
+    (newCity ? '<br>🏙️ مدينة جديدة: ' + BJ_CITIES[bjCity(next)].n : '') + '</p>' +
+    '<button class="btn" onclick="bjPlay(' + next + ')">المرحلة التالية ▶</button><button class="btn gh" onclick="bjHome()">الرئيسية</button>');
+}
+function bjLose() {
+  const G = BJG; if (!G) return; G.over = true; bja_bad();
+  const S = G.S, why = S.wait.length >= S.W ? 'صف الانتظار اتملا' : 'المحطة اتملت';
+  bjModal('<h3 style="text-align:center;font-size:24px">😵 الزحمة وقفت</h3><p class="mu" style="text-align:center">' + why + ' وماحدش قدر يتحرك.<br>جرّب ترتيب تاني، أو استخدم تلميح.</p>' +
+    '<button class="btn" onclick="bjPlay(' + G.lv + ')">🔄 حاول تاني</button><button class="btn gh" onclick="bjHome()">الرئيسية</button>');
+}
+
+// ---------- boot ----------
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () { });
+document.addEventListener('touchstart', function () { bja_ctx(); }, { once: true });
+window.addEventListener('resize', function () { if (BJG && !BJG.busy && !BJG.over) bjRender(); });
+bjHome();
+
+</script>
+</body>
+</html>

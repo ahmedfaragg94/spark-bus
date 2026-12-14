@@ -1,0 +1,17 @@
+=== العربية ===
+الاسم: Spark Bus - سبارك باص
+وصف قصير: فُكّ زحمة الأتوبيسات ووصّل الركاب في 50 مرحلة.
+
+الوصف الكامل:
+الشوارع مزدحمة والأتوبيسات عالقة! اضغط على الأتوبيس عشان يخرج من الزحمة، ووصّل كل راكب للأتوبيس اللي بلونه. خطّط لترتيب الخروج قبل ما صف الانتظار يتملا.
+
+- 50 مرحلة تتصاعد صعوبتها
+- 5 مدن مختلفة: النيون والصحراء والثلج والجزيرة والفضاء
+- متجر أتوبيسات وألوان بالعملات التي تجمعها
+- مكافأة يومية
+- تلميح لو علقت
+
+=== English ===
+Title: Spark Bus - Traffic Jam Puzzle
+Short: Clear the bus jam and get every passenger on board in 50 levels.
+Full: The streets are jammed! Tap a bus to drive it out, and match passengers to buses of the same colour. Plan the order before the waiting line fills up. 50 levels across 5 cities, a shop with bus skins and colour themes, daily reward and hints.
