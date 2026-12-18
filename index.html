@@ -3,147 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0a0d1f">
-<meta name="description" content="سبارك باص - لعبة زحمة الأتوبيسات: حرّك الأتوبيسات ووصّل الركاب في 50 مرحلة.">
+<meta name="theme-color" content="#7fd0ff">
+<meta name="description" content="سبارك باص - لعبة زحمة الأتوبيسات: خرّج الأتوبيسات ووصّل الركاب في مراحل ملونة ومبهجة.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Spark Bus - سبارك باص</title>
 <style>
-:root{--bg:#0a0d1f;--bg2:#0e1330;--cy:#19e0ff;--pk:#ff4fa8;--yl:#ffd23a;--vi:#7c5cff;--gn:#2be38a;--rd:#ff4d5e;--tx:#eef1ff;--mu:#9aa3c7}
+:root{--ink:#27325a;--mu:#6b78a6;--card:#ffffff;--y:#ffc93a;--yd:#e09b00;--b:#3d8bff;--bd:#2563d6;--g:#2fd16a;--gd:#1ea24f;--p:#ff6fb7;--pd:#e0488f;--r:#ff4d4d;--o:#ff8f1f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;overscroll-behavior:none}
-body{background:radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.28),transparent 60%),radial-gradient(700px 500px at 0% 110%,rgba(25,224,255,.18),transparent 60%),var(--bg)}
-#app{max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-.scr{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding:14px 0 18px;touch-action:pan-y}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px}
-.ib{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);font-size:19px;display:grid;place-items:center;cursor:pointer}
-.pill{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-weight:800;font-size:15px}
-.logo{text-align:center;margin:22px 0 6px}
-.logo b{display:block;font-size:56px;letter-spacing:2px;font-weight:900;background:linear-gradient(90deg,var(--cy),var(--vi) 55%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(124,92,255,.55))}
-.logo span{color:var(--mu);font-size:15px}
-.brain{font-size:64px;text-align:center;animation:fl 3s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-6px)}}
-.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:19px;font-weight:900;color:#06091a;background:linear-gradient(90deg,var(--cy),#7be7ff);cursor:pointer;margin-top:12px;font-family:inherit;box-shadow:0 8px 24px rgba(25,224,255,.25)}
-.btn.vi{background:linear-gradient(90deg,var(--vi),#a48bff);color:#fff;box-shadow:0 8px 24px rgba(124,92,255,.3)}
-.btn.pk{background:linear-gradient(90deg,var(--pk),#ff8fc8);box-shadow:0 8px 24px rgba(255,79,168,.28)}
-.btn.gh{background:rgba(255,255,255,.07);color:var(--tx);box-shadow:none;border:1px solid rgba(255,255,255,.14)}
-.btn small{display:block;font-size:12.5px;font-weight:600;opacity:.8;margin-top:3px}
-.btn:active{transform:scale(.98)}
-.btn[disabled]{opacity:.45}
-.row{display:flex;gap:10px}
-.row>*{flex:1}
-.card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px}
-.stats{display:flex;gap:10px;margin-top:14px}
-.stats .card{flex:1;text-align:center;padding:10px 6px}
-.stats b{display:block;font-size:22px}.stats span{font-size:12px;color:var(--mu)}
-h2{margin:6px 0 4px;font-size:24px}
-p.mu{color:var(--mu);line-height:1.7;margin:6px 0;font-size:15px}
-ul.rules{margin:8px 0;padding:0 20px 0 0;line-height:1.9;color:var(--mu);font-size:15px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(124,92,255,.2);border:1px solid rgba(124,92,255,.5);font-weight:800;font-size:14px}
-.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cy),var(--vi))}
-.tbar i{background:linear-gradient(90deg,var(--gn),var(--yl) 60%,var(--rd));transition:width .1s linear}
-.qwrap{margin-top:12px;text-align:center}
-.qtitle{font-size:19px;font-weight:800;line-height:1.55;margin:10px 4px}
-.seqrow{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:8px 0}
-.sq{min-width:46px;height:52px;padding:0 6px;border-radius:12px;display:grid;place-items:center;font-size:25px;font-weight:900;background:rgba(25,224,255,.1);border:1px solid rgba(25,224,255,.4)}
-.sq.q{background:rgba(255,79,168,.15);border-color:var(--pk);color:var(--pk)}
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(270px,70vw);margin:8px auto}
-.mc svg,.rotmain svg{display:block;width:100%}
-.rotmain{width:150px;margin:8px auto}
-.stm{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:6px 14px;margin:8px 0;text-align:right}
-.stm p{margin:9px 0;font-size:18px;line-height:1.6}
-.mexpr{font-size:38px;font-weight:900;padding:18px 0;letter-spacing:1px}
-.opts{display:grid;gap:10px;margin-top:14px}
-.opts.c1{grid-template-columns:1fr}.opts.c2{grid-template-columns:1fr 1fr}.opts.c3{grid-template-columns:1fr 1fr 1fr}
-.opt{border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--tx);border-radius:15px;min-height:58px;padding:8px;font-size:21px;font-weight:800;cursor:pointer;font-family:inherit;display:grid;place-items:center}
-.opt svg{width:100%;max-width:84px}
-.opt:active{transform:scale(.97)}
-.opt.sel{border-color:var(--cy);background:rgba(25,224,255,.18)}
-.opt.good{border-color:var(--gn);background:rgba(43,227,138,.22)}
-.opt.bad{border-color:var(--rd);background:rgba(255,77,94,.22)}
-.opt.gone{opacity:.15;pointer-events:none}
-.hints{display:flex;gap:8px;margin-top:auto;padding-top:14px}
-.hints button{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);border-radius:12px;padding:10px 4px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer}
-.hints button[disabled]{opacity:.35}
-.mem{display:grid;gap:8px;width:min(330px,86vw);margin:16px auto}
-.mt{aspect-ratio:1;border-radius:12px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);cursor:pointer;transition:background .12s,box-shadow .12s}
-.mt.lit{background:var(--cy);box-shadow:0 0 22px var(--cy)}
-.mt.good{background:var(--gn);box-shadow:0 0 16px var(--gn)}
-.mt.bad{background:var(--rd)}
-.mt.show{background:rgba(255,210,58,.8)}
-#memMsg{color:var(--yl);font-weight:800;min-height:24px}
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.cats button{border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--tx);border-radius:16px;padding:16px 6px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}
-.cats button b{display:block;font-size:28px;margin-bottom:4px}
-.ring{width:190px;height:190px;border-radius:50%;margin:16px auto 6px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#101745 55%,transparent 56%),conic-gradient(var(--cy),var(--vi),var(--pk),var(--cy));box-shadow:0 0 40px rgba(124,92,255,.45)}
-.ring b{font-size:64px;line-height:1;display:block}.ring small{color:var(--mu);font-weight:800}
-.rank{text-align:center;font-size:24px;font-weight:900;margin:4px 0}
-.catrow{display:grid;grid-template-columns:118px 1fr 44px;gap:8px;align-items:center;margin:9px 0;font-size:14px}
-.catrow em{font-style:normal;color:var(--mu);text-align:left;font-size:13px}
-.note{font-size:12.5px;color:var(--mu);line-height:1.7;text-align:center;margin-top:12px}
-.sqs{font-size:30px;letter-spacing:4px;text-align:center;margin:10px 0}
-#modal{position:fixed;inset:0;background:rgba(3,5,14,.78);display:none;place-items:center;z-index:9;padding:20px}
-#modal.on{display:grid}
-.mbox{width:min(380px,100%);background:#10153a;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px;max-height:84vh;overflow:auto}
-.mbox h3{margin:0 0 8px}
-.hl{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1b2150;border:1px solid rgba(255,255,255,.2);padding:10px 18px;border-radius:999px;font-weight:800;z-index:12}
-.shake{animation:sh .3s}
-@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.pop{animation:pp .35s ease-out}
-@keyframes pp{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
-
-.sky{height:46px;border-radius:14px 14px 0 0;overflow:hidden;margin-top:8px}
-.qrow{display:flex;align-items:center;gap:6px;margin-top:8px;min-height:50px;padding:5px 8px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.qrow .lab{font-size:11px;color:var(--mu);font-weight:800;white-space:nowrap}
-.px{width:30px;height:40px;flex:none;opacity:.95}
-.px.first{transform:scale(1.18);filter:drop-shadow(0 0 6px #fff)}
-.qmore{font-size:12px;font-weight:900;color:var(--yl);flex:none}
-.bays{display:flex;gap:8px;margin-top:8px;justify-content:center}
-.bay{position:relative;flex:1;max-width:122px;height:48px;border:2px dashed rgba(255,255,255,.2);border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.04);font-size:11px;color:var(--mu);font-weight:800}
-.bay.has{border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
-.bay .bb{width:92%;height:84%}
-.bay.pop{animation:bpop .22s}
-@keyframes bpop{50%{transform:scale(1.1)}}
-.leaving{position:absolute;inset:0;display:grid;place-items:center;animation:lv .45s ease-in forwards;pointer-events:none}
-.leaving .bb{width:92%;height:84%}
-@keyframes lv{to{transform:translateY(-60px);opacity:0}}
-.wait{display:flex;gap:6px;margin-top:8px;justify-content:center;align-items:center}
-.wait .lab{font-size:11px;color:var(--mu);font-weight:800;margin-inline-end:4px}
-.ws{width:34px;height:42px;border-radius:10px;border:1.5px dashed rgba(255,255,255,.22);display:grid;place-items:center;background:rgba(255,255,255,.04)}
-.ws.f{border-style:solid;border-color:rgba(255,255,255,.3)}
-.ws.pop svg{animation:bpop .22s}
-.ws svg{width:26px;height:34px}
-.ws.warn{border-color:var(--rd);background:rgba(255,77,94,.15)}
-.lot{position:relative;margin:10px auto 0;border-radius:14px;overflow:hidden;border:3px solid rgba(255,255,255,.14);touch-action:manipulation}
-.bus{position:absolute;cursor:pointer;transition:transform .45s cubic-bezier(.5,0,.9,.6)}
-.bus.shake{animation:bsh .28s}
-@keyframes bsh{25%{translate:-5px 0}75%{translate:5px 0}}
-.bus.hint{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 14px #ffd23a);animation:hl .7s infinite alternate}
-@keyframes hl{to{filter:drop-shadow(0 0 3px #fff)}}
-.tools{display:flex;gap:10px;margin-top:12px}
-.tools button{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--tx);border-radius:14px;padding:12px 4px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer}
-.tip{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(25,224,255,.12);border:1px solid rgba(25,224,255,.4);font-size:14px;line-height:1.7;text-align:center}
-.lvbadge{font-weight:900;font-size:15px;text-align:center;flex:1}
+html,body{margin:0;height:100%;background:#cfeaff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;overscroll-behavior:none}
+body{background:linear-gradient(#8fd6ff,#eaf7ff 55%,#fff6e6)}
+#app{max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+.scr{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding:12px 0 14px;touch-action:pan-y}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.ib{width:44px;height:44px;border-radius:14px;background:#fff;box-shadow:0 3px 0 #b8c9e6;font-size:20px;display:grid;place-items:center;cursor:pointer;flex:none}
+.ib:active{transform:translateY(2px);box-shadow:0 1px 0 #b8c9e6}
+.pill{padding:9px 16px;border-radius:999px;background:#fff;box-shadow:0 3px 0 #b8c9e6;font-weight:900;font-size:16px;flex:none}
+.logo{text-align:center;margin:14px 0 4px}
+.logo b{display:block;font-size:50px;font-weight:900;letter-spacing:1px;color:#fff;-webkit-text-stroke:0;text-shadow:0 4px 0 #2563d6,0 7px 0 rgba(37,99,214,.35)}
+.logo span{color:var(--ink);font-size:15px;font-weight:700}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:15px;font-size:20px;font-weight:900;color:#4a2c00;background:linear-gradient(#ffd75e,#ffbd1f);box-shadow:0 6px 0 var(--yd);cursor:pointer;margin-top:14px;font-family:inherit}
+.btn.bl{background:linear-gradient(#6fa8ff,#3d8bff);color:#fff;box-shadow:0 6px 0 var(--bd)}
+.btn.gr{background:linear-gradient(#58e68c,#2fd16a);color:#fff;box-shadow:0 6px 0 var(--gd)}
+.btn.pk{background:linear-gradient(#ff98cf,#ff6fb7);color:#fff;box-shadow:0 6px 0 var(--pd)}
+.btn.gh{background:#fff;color:var(--ink);box-shadow:0 6px 0 #b8c9e6}
+.btn small{display:block;font-size:12.5px;font-weight:700;opacity:.85;margin-top:2px}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.btn[disabled]{opacity:.55}
+.row{display:flex;gap:10px}.row>*{flex:1}
+h2{margin:8px 0 4px;font-size:26px}
+p.mu{color:var(--mu);line-height:1.7;margin:6px 0;font-size:15px;font-weight:600}
+.note{font-size:12.5px;color:var(--mu);line-height:1.7;text-align:center;margin-top:12px;font-weight:600}
+.scene{height:84px;border-radius:18px;overflow:hidden;margin-top:8px;box-shadow:0 4px 0 rgba(0,0,0,.08);flex:none}
+.hero{height:150px;margin:10px 0 4px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 5px 0 rgba(0,0,0,.1)}
+.hero .sc{position:absolute;inset:0}
+.hero .ground{position:absolute;left:0;right:0;bottom:0;height:42px;background:rgba(255,255,255,.8)}
+.hero .hb{position:absolute;bottom:12px;width:44px;height:88px}
+.hero .h1{left:22%;animation:bob 2.2s ease-in-out infinite}.hero .h2{left:46%;animation:bob 2.2s .4s ease-in-out infinite}.hero .h3{left:70%;animation:bob 2.2s .8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.gm{position:relative;flex:none}
+.belt{position:relative;margin-top:8px;border-radius:18px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.belt svg.tr{position:absolute;inset:0;width:100%;height:100%}
+.ball{position:absolute;left:0;top:0;border-radius:50%;box-shadow:inset -2px -3px 0 rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.2);transition:transform .2s ease-out}
+.ball::after{content:"";position:absolute;left:22%;top:16%;width:30%;height:26%;border-radius:50%;background:rgba(255,255,255,.7)}
+.bcount{position:absolute;left:8px;bottom:6px;font-size:12px;font-weight:900;background:#fff;border-radius:99px;padding:2px 8px;box-shadow:0 2px 0 #b8c9e6}
+.arrowf{position:absolute;font-size:18px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);animation:nudge .8s infinite alternate}
+@keyframes nudge{to{transform:translateY(4px)}}
+.slots{display:flex;gap:7px;justify-content:center;margin-top:8px;padding:8px;border-radius:16px;background:rgba(70,90,150,.18)}
+.slot{position:relative;border-radius:12px;background:rgba(255,255,255,.55);border:2px dashed rgba(70,90,150,.35);display:grid;place-items:center;overflow:visible}
+.slot.pop{animation:sp .18s}
+@keyframes sp{50%{transform:scale(1.08)}}
+.slot .cv{width:62%;height:92%}
+.lot{position:relative;margin:10px auto 0;border-radius:16px;overflow:visible;box-shadow:0 5px 0 rgba(0,0,0,.1);touch-action:manipulation}
+.car{position:absolute;cursor:pointer}
+.car.shake{animation:cs .28s}
+@keyframes cs{25%{translate:-4px 0}75%{translate:4px 0}}
+.car.hint{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #ff8f1f);animation:hl .6s infinite alternate;z-index:3}
+@keyframes hl{to{filter:drop-shadow(0 0 2px #ff8f1f)}}
+.fly{position:absolute;z-index:20;pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1),opacity .32s}
+.leave{position:absolute;z-index:20;pointer-events:none;animation:lvu .5s ease-in forwards}
+@keyframes lvu{to{transform:translateY(-70px) scale(.8);opacity:0}}
+.plus{position:absolute;z-index:22;font-weight:900;color:var(--yd);animation:lvu .8s ease-out forwards;text-shadow:0 1px 0 #fff}
+.tools{display:flex;gap:8px;margin-top:12px}
+.tools button{flex:1;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 #b8c9e6;color:var(--ink);padding:9px 2px;font-weight:900;font-size:13px;font-family:inherit;cursor:pointer;line-height:1.35}
+.tools button:active{transform:translateY(2px);box-shadow:0 2px 0 #b8c9e6}
+.tools button b{display:block;font-size:20px}
+.tip{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 3px 0 #b8c9e6;font-size:14px;line-height:1.7;text-align:center;font-weight:700}
+.lvbadge{font-weight:900;font-size:17px;text-align:center;flex:1}
 .lvbadge small{display:block;color:var(--mu);font-size:11.5px;font-weight:700}
-.shop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.item{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:16px;padding:10px;text-align:center;cursor:pointer}
-.item.on{border-color:var(--cy);background:rgba(25,224,255,.12)}
-.item .pv{height:54px;display:grid;place-items:center;margin-bottom:6px}
-.item .pv .bw{width:100px;height:50px}
-.item b{display:block;font-size:15px}.item span{font-size:12.5px;color:var(--mu);font-weight:700}
-.sw{display:flex;gap:4px;justify-content:center}.sw i{width:18px;height:18px;border-radius:50%;display:block;border:1.5px solid rgba(255,255,255,.4)}
-.tabs{display:flex;gap:8px;margin-top:8px}.tabs button{flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);font-weight:800;font-family:inherit;font-size:15px}
-.tabs button.on{background:linear-gradient(90deg,var(--cy),#7be7ff);color:#06091a;border:0}
+.hardb{display:inline-block;background:linear-gradient(#ff6a4d,#e0332b);color:#fff;border-radius:99px;padding:2px 12px;font-size:12.5px;margin-top:2px}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.item{background:#fff;box-shadow:0 4px 0 #b8c9e6;border:3px solid transparent;border-radius:18px;padding:10px;text-align:center;cursor:pointer}
+.item.on{border-color:var(--g)}
+.item .pv{height:84px;display:grid;place-items:center;margin-bottom:4px}
+.item .pv .cw{width:36px;height:72px}
+.item b{display:block;font-size:16px}.item span{font-size:13px;color:var(--mu);font-weight:800}
+.sw{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.sw i{width:20px;height:20px;border-radius:50%;display:block;box-shadow:inset -2px -2px 0 rgba(0,0,0,.18)}
+.tabs{display:flex;gap:8px;margin-top:8px}.tabs button{flex:1;padding:12px;border-radius:14px;border:0;background:#fff;box-shadow:0 4px 0 #b8c9e6;color:var(--ink);font-weight:900;font-family:inherit;font-size:16px}
+.tabs button.on{background:linear-gradient(#6fa8ff,#3d8bff);color:#fff;box-shadow:0 4px 0 var(--bd)}
 .lvgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
-.lvgrid button{padding:12px 0;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:var(--tx);font-weight:900;font-size:16px;font-family:inherit}
-.lvgrid button.cur{background:linear-gradient(90deg,var(--cy),#7be7ff);color:#06091a;border:0}
-.lvgrid button[disabled]{opacity:.3}
-.hero{height:130px;margin:12px 0 4px;border-radius:18px;overflow:hidden;position:relative}
-.hero .hb{position:absolute;left:50%;bottom:10px;width:200px;height:80px;transform:translateX(-50%);animation:drv 3s ease-in-out infinite}
-@keyframes drv{50%{transform:translateX(-46%)}}
+.lvgrid button{padding:12px 0;border-radius:12px;border:0;background:#eaf2ff;box-shadow:0 3px 0 #b8c9e6;color:var(--ink);font-weight:900;font-size:16px;font-family:inherit}
+.lvgrid button.cur{background:linear-gradient(#ffd75e,#ffbd1f);box-shadow:0 3px 0 var(--yd)}
+.lvgrid button[disabled]{opacity:.35}
+#modal{position:fixed;inset:0;background:rgba(30,50,110,.45);display:none;place-items:center;z-index:30;padding:20px}
+#modal.on{display:grid}
+.mbox{width:min(370px,100%);background:#fff;border-radius:26px;padding:20px;max-height:84vh;overflow:auto;box-shadow:0 8px 0 #b8c9e6;animation:pp .3s ease-out}
+.mbox h3{margin:0 0 8px;font-size:24px;text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;z-index:40}
+.pop{animation:pp .35s ease-out}
+@keyframes pp{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -152,28 +101,29 @@ ul.rules{margin:8px 0;padding:0 20px 0 0;line-height:1.9;color:var(--mu);font-si
 <script>
 
 // ===== art.js =====
-// Spark Bus - GRAPHICS department: buses (skins), passengers, city skylines, palettes.
+// Spark Bus - GRAPHICS department (cheerful daytime look): vans, balls, scenery, palettes.
 
 const BJ_PALETTES = [
-  { id: 'neon', n: 'نيون', cost: 0, c: ['#ff4d5e', '#2f9bff', '#2be38a', '#ffd23a', '#a15cff', '#ff8a2b', '#ff6fc2', '#19e0ff'] },
-  { id: 'pastel', n: 'باستيل', cost: 120, c: ['#ff8fa3', '#7fb8ff', '#8ff0b8', '#ffe28a', '#c4a3ff', '#ffb98a', '#ffa8dc', '#8fefff'] },
-  { id: 'contrast', n: 'تباين عالٍ', cost: 250, c: ['#e60026', '#0050ff', '#00b050', '#ffe000', '#7a00d6', '#ff7a00', '#ff00a0', '#00d0e0'] },
-  { id: 'retro', n: 'ريترو', cost: 400, c: ['#d9534f', '#3d7ea6', '#6a994e', '#e9c46a', '#8d6a9f', '#e76f51', '#c77d9a', '#4ba3a0'] }
+  { id: 'fun', n: 'مرح', cost: 0, c: ['#ff4d4d', '#3d8bff', '#2fd16a', '#ffd22e', '#ff8f1f', '#a56bff', '#ff6fb7', '#27cfe0'] },
+  { id: 'pastel', n: 'باستيل', cost: 120, c: ['#ff8fa3', '#7fb8ff', '#8ff0b8', '#ffe28a', '#ffb98a', '#c4a3ff', '#ffa8dc', '#8fefff'] },
+  { id: 'contrast', n: 'تباين عالٍ', cost: 250, c: ['#e60026', '#0050ff', '#00b050', '#ffe000', '#ff7a00', '#7a00d6', '#ff00a0', '#00d0e0'] },
+  { id: 'retro', n: 'ريترو', cost: 400, c: ['#d9534f', '#3d7ea6', '#6a994e', '#e9c46a', '#e76f51', '#8d6a9f', '#c77d9a', '#4ba3a0'] }
 ];
 const BJ_SKINS = [
   { id: 'classic', n: 'كلاسيك', cost: 0 },
   { id: 'sport', n: 'سبورت', cost: 150 },
   { id: 'school', n: 'مدرسة', cost: 300 },
-  { id: 'neon', n: 'نيون', cost: 500 },
+  { id: 'candy', n: 'كاندي', cost: 500 },
   { id: 'gold', n: 'ذهبي', prem: 1 },
-  { id: 'cosmic', n: 'كوني', prem: 1 }
+  { id: 'rainbow', n: 'قوس قزح', prem: 1 }
 ];
-const BJ_CITIES = [
-  { n: 'مدينة النيون', sky: ['#1a0b3d', '#3b1470'], ground: '#171a33', line: '#2e3566', bld: '#2a1a58', win: '#19e0ff' },
-  { n: 'مدينة الصحراء', sky: ['#5a2a12', '#d9772b'], ground: '#4a3626', line: '#7a5b3a', bld: '#8a4a1e', win: '#ffd23a' },
-  { n: 'مدينة الثلج', sky: ['#143a66', '#7ec8ff'], ground: '#2c4560', line: '#5f84a8', bld: '#315f8f', win: '#ffffff' },
-  { n: 'مدينة الجزيرة', sky: ['#0a4a4a', '#2fd1a0'], ground: '#1f4a40', line: '#3f8a76', bld: '#14705c', win: '#fff7a8' },
-  { n: 'مدينة الفضاء', sky: ['#05030f', '#2a0f55'], ground: '#161228', line: '#3b2f6a', bld: '#1e1545', win: '#ff4fa8' }
+// sky gradient, ground colour, grid line, accent
+const BJ_WORLDS = [
+  { n: 'المدينة المشمسة', sky: ['#7fd0ff', '#e6f6ff'], ground: '#eef3fb', line: '#c9d8ee', acc: '#ffb300' },
+  { n: 'أرض الحلويات', sky: ['#ffb3dd', '#fff0f8'], ground: '#fff0f7', line: '#f2c3dc', acc: '#ff5fa8' },
+  { n: 'مدينة الثلج', sky: ['#a9dcff', '#f4fbff'], ground: '#f5fbff', line: '#cfe3f3', acc: '#3d8bff' },
+  { n: 'الجزيرة الاستوائية', sky: ['#52e0e0', '#fff6c9'], ground: '#fff6dc', line: '#eed9a0', acc: '#ff8f1f' },
+  { n: 'حقول الربيع', sky: ['#a4e87a', '#f3ffd9'], ground: '#f1fadf', line: '#cfe5a4', acc: '#2fd16a' }
 ];
 
 function bj_shade(hex, amt) {
@@ -184,63 +134,65 @@ function bj_shade(hex, amt) {
   return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
 }
 
-// facing right. len = length in cells (2|3). seats: -1 plain, else 3 windows with first `seats` filled.
-function bj_busSvg(col, skin, len, seats) {
-  const w = len * 100, dark = bj_shade(col, -0.38), light = bj_shade(col, 0.32);
-  const rx = skin === 'sport' ? 34 : skin === 'school' ? 14 : 24;
-  let winCol = skin === 'sport' ? '#16204a' : skin === 'neon' ? '#7ff6ff' : skin === 'cosmic' ? '#d9b8ff' : '#cdeeff';
-  let s = '<svg viewBox="0 0 ' + w + ' 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:100%;display:block' +
-    (skin === 'neon' ? ';filter:drop-shadow(0 0 7px ' + col + ')' : '') + '">';
-  // wheels
-  [[26, 6], [26, 84], [w - 78, 6], [w - 78, 84]].forEach(function (p) { s += '<rect x="' + p[0] + '" y="' + p[1] + '" width="30" height="10" rx="4" fill="#0b0d1c"/>'; });
-  // body
-  s += '<rect x="5" y="12" width="' + (w - 10) + '" height="76" rx="' + rx + '" fill="' + col + '" stroke="' + dark + '" stroke-width="3"/>';
-  s += '<rect x="9" y="15" width="' + (w - 18) + '" height="22" rx="' + Math.max(8, rx - 8) + '" fill="' + light + '" opacity=".55"/>';
-  if (skin === 'sport') s += '<rect x="14" y="44" width="' + (w - 70) + '" height="6" fill="#fff" opacity=".9"/><rect x="14" y="54" width="' + (w - 70) + '" height="3" fill="#fff" opacity=".8"/>';
-  if (skin === 'school') s += '<rect x="9" y="66" width="' + (w - 18) + '" height="12" fill="#14172e" opacity=".85"/>';
-  if (skin === 'gold') s += '<rect x="5" y="12" width="' + (w - 10) + '" height="76" rx="' + rx + '" fill="none" stroke="#ffd23a" stroke-width="5"/><rect x="' + (w - 20) + '" y="30" width="10" height="40" rx="4" fill="#ffd23a"/>';
-  if (skin === 'cosmic') for (let i = 0; i < len * 4; i++) s += '<circle cx="' + (18 + (i * 53) % (w - 60)) + '" cy="' + (62 + (i * 29) % 22) + '" r="' + (1.6 + (i % 3)) + '" fill="#fff" opacity=".85"/>';
-  // windows
-  const x0 = 24, x1 = w - 52;
-  if (seats >= 0) {
-    const gap = 8, ww = (x1 - x0 - gap * 2) / 3;
-    for (let i = 0; i < 3; i++) {
-      const x = x0 + i * (ww + gap);
-      s += '<rect x="' + x + '" y="30" width="' + ww + '" height="28" rx="7" fill="' + (i < seats ? '#ffffff' : winCol) + '" stroke="' + dark + '" stroke-width="2" opacity="' + (i < seats ? 1 : .75) + '"/>';
-      if (i < seats) s += '<circle cx="' + (x + ww / 2) + '" cy="40" r="7" fill="' + dark + '"/><rect x="' + (x + ww / 2 - 9) + '" y="46" width="18" height="12" rx="5" fill="' + col + '"/>';
-    }
-  } else {
-    const k = len === 2 ? 3 : 5, gap = 7, ww = (x1 - x0 - gap * (k - 1)) / k;
-    for (let i = 0; i < k; i++) s += '<rect x="' + (x0 + i * (ww + gap)) + '" y="30" width="' + ww + '" height="28" rx="7" fill="' + winCol + '" stroke="' + dark + '" stroke-width="2" opacity=".9"/>';
-  }
-  // windshield + lights
-  s += '<path d="M' + (w - 46) + ' 28 L' + (w - 16) + ' 34 Q' + (w - 10) + ' 50 ' + (w - 16) + ' 66 L' + (w - 46) + ' 72 Z" fill="' + winCol + '" stroke="' + dark + '" stroke-width="2.5"/>';
-  s += '<circle cx="' + (w - 9) + '" cy="24" r="5" fill="#fff6a8"/><circle cx="' + (w - 9) + '" cy="76" r="5" fill="#fff6a8"/>';
-  s += '<circle cx="11" cy="24" r="4" fill="#ff3b3b"/><circle cx="11" cy="76" r="4" fill="#ff3b3b"/>';
+// Van facing UP in a 100x200 box. seats<0 -> shows a direction arrow, else 3 seat dots (first `seats` filled).
+function bj_carSvg(col, skin, seats) {
+  const dark = bj_shade(col, -0.36), light = bj_shade(col, 0.4);
+  let s = '<svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;overflow:visible">';
+  [[1, 34], [1, 138], [89, 34], [89, 138]].forEach(function (p) { s += '<rect x="' + p[0] + '" y="' + p[1] + '" width="10" height="30" rx="4" fill="#2a3358"/>'; });
+  s += '<rect x="8" y="6" width="84" height="188" rx="30" fill="' + col + '" stroke="' + dark + '" stroke-width="5"/>';
+  s += '<rect x="15" y="11" width="70" height="46" rx="22" fill="' + light + '" opacity=".55"/>';
+  if (skin === 'sport') s += '<rect x="38" y="8" width="7" height="184" fill="#fff" opacity=".92"/><rect x="55" y="8" width="7" height="184" fill="#fff" opacity=".92"/>';
+  if (skin === 'school') s += '<rect x="10" y="150" width="80" height="14" fill="#2a3358" opacity=".85"/><rect x="10" y="76" width="80" height="8" fill="#2a3358" opacity=".6"/>';
+  if (skin === 'candy') for (let i = 0; i < 14; i++) s += '<circle cx="' + (22 + (i * 37) % 58) + '" cy="' + (62 + (i * 53) % 110) + '" r="4.5" fill="#fff" opacity=".7"/>';
+  if (skin === 'rainbow') ['#ff4d4d', '#ffd22e', '#2fd16a', '#3d8bff'].forEach(function (c, i) { s += '<rect x="10" y="' + (84 + i * 9) + '" width="80" height="9" fill="' + c + '" opacity=".9"/>'; });
+  if (skin === 'gold') s += '<rect x="8" y="6" width="84" height="188" rx="30" fill="none" stroke="#ffcf33" stroke-width="7"/><rect x="36" y="2" width="28" height="8" rx="4" fill="#ffcf33"/>';
+  s += '<path d="M24 44 Q50 30 76 44 L72 78 Q50 70 28 78 Z" fill="#bfe8ff" stroke="' + dark + '" stroke-width="3.5"/>';
+  s += '<rect x="28" y="156" width="44" height="24" rx="9" fill="#bfe8ff" stroke="' + dark + '" stroke-width="3.5"/>';
+  s += '<circle cx="23" cy="15" r="7" fill="#fff7b0" stroke="#ffd22e" stroke-width="1.5"/><circle cx="77" cy="15" r="7" fill="#fff7b0" stroke="#ffd22e" stroke-width="1.5"/>';
+  s += '<rect x="18" y="186" width="12" height="6" rx="3" fill="#ff3b3b"/><rect x="70" y="186" width="12" height="6" rx="3" fill="#ff3b3b"/>';
+  if (seats < 0) s += '<path d="M50 88 L74 122 L59 122 L59 148 L41 148 L41 122 L26 122 Z" fill="#fff" stroke="' + dark + '" stroke-width="3.5" stroke-linejoin="round"/>';
+  else for (let i = 0; i < 3; i++) s += '<circle cx="50" cy="' + (96 + i * 25) + '" r="10" fill="' + (i < seats ? '#fff' : 'rgba(255,255,255,.3)') + '" stroke="' + dark + '" stroke-width="3"/>';
   return s + '</svg>';
 }
 
-function bj_paxSvg(col) {
-  return '<svg viewBox="0 0 40 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block"><rect x="7" y="26" width="26" height="24" rx="10" fill="' + col + '" stroke="' + bj_shade(col, -0.4) + '" stroke-width="2"/><circle cx="20" cy="15" r="10" fill="#ffd9b8" stroke="#c99a76" stroke-width="1.5"/><circle cx="16.5" cy="14" r="1.6" fill="#222"/><circle cx="23.5" cy="14" r="1.6" fill="#222"/><path d="M16 19 Q20 22 24 19" stroke="#222" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
-}
-
-function bj_skylineSvg(city, seed) {
-  const C = BJ_CITIES[city % BJ_CITIES.length];
+// scenery strip (viewBox 400x90), drawn on top of the sky gradient set by CSS
+function bj_sceneSvg(w, seed) {
   let a = (seed * 9301 + 49297) >>> 0;
   function r() { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }
-  let s = '<svg viewBox="0 0 400 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">';
-  let x = 0;
-  while (x < 400) {
-    const w = 22 + r() * 30, h = 20 + r() * 46;
-    s += '<rect x="' + x + '" y="' + (70 - h) + '" width="' + (w - 2) + '" height="' + h + '" fill="' + C.bld + '"/>';
-    for (let wy = 70 - h + 6; wy < 64; wy += 9) for (let wx = x + 4; wx < x + w - 8; wx += 8) if (r() < 0.45) s += '<rect x="' + wx + '" y="' + wy + '" width="3.5" height="4.5" fill="' + C.win + '" opacity=".85"/>';
-    x += w;
+  let s = '<svg viewBox="0 0 400 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">';
+  const cloud = function (x, y, k) { return '<g fill="#fff" opacity=".95"><ellipse cx="' + x + '" cy="' + y + '" rx="' + 22 * k + '" ry="' + 8 * k + '"/><ellipse cx="' + (x - 12 * k) + '" cy="' + (y + 3 * k) + '" rx="' + 13 * k + '" ry="' + 7 * k + '"/><ellipse cx="' + (x + 14 * k) + '" cy="' + (y + 3 * k) + '" rx="' + 14 * k + '" ry="' + 7 * k + '"/></g>'; };
+  s += cloud(60, 22, 1) + cloud(250, 14, 1.2) + cloud(340, 36, 0.8);
+  const pastel = ['#ff9eb5', '#ffd27a', '#9ee6c0', '#9cc8ff', '#d0b3ff', '#ffb98a'];
+  if (w === 0) {
+    s += '<circle cx="350" cy="22" r="14" fill="#ffd22e"/>';
+    let x = 0; while (x < 400) { const bw = 24 + r() * 26, h = 24 + r() * 40, c = pastel[Math.floor(r() * pastel.length)];
+      s += '<rect x="' + x + '" y="' + (90 - h) + '" width="' + (bw - 2) + '" height="' + h + '" rx="3" fill="' + c + '"/>';
+      for (let wy = 90 - h + 6; wy < 82; wy += 10) for (let wx = x + 4; wx < x + bw - 8; wx += 9) s += '<rect x="' + wx + '" y="' + wy + '" width="4" height="5" fill="#fff" opacity=".85"/>';
+      x += bw; }
+  } else if (w === 1) {
+    for (let i = 0; i < 9; i++) { const x = 20 + i * 44 + r() * 10, c = pastel[i % pastel.length];
+      s += '<rect x="' + (x - 1.5) + '" y="52" width="3" height="38" fill="#fff"/><circle cx="' + x + '" cy="46" r="15" fill="' + c + '"/><path d="M' + (x - 11) + ' 46 Q' + x + ' 36 ' + (x + 11) + ' 46" stroke="#fff" stroke-width="3" fill="none"/>'; }
+  } else if (w === 2) {
+    s += '<ellipse cx="90" cy="96" rx="130" ry="30" fill="#fff"/><ellipse cx="300" cy="98" rx="150" ry="34" fill="#f1f9ff"/>';
+    for (let i = 0; i < 7; i++) { const x = 30 + i * 56 + r() * 12, h = 26 + r() * 16;
+      s += '<polygon points="' + x + ',' + (90 - h - 10) + ' ' + (x - 13) + ',' + (90 - 8) + ' ' + (x + 13) + ',' + (90 - 8) + '" fill="#3aa86a"/><polygon points="' + x + ',' + (90 - h - 10) + ' ' + (x - 6) + ',' + (90 - h + 4) + ' ' + (x + 6) + ',' + (90 - h + 4) + '" fill="#fff"/>'; }
+    for (let i = 0; i < 22; i++) s += '<circle cx="' + (r() * 400) + '" cy="' + (r() * 80) + '" r="1.8" fill="#fff"/>';
+  } else if (w === 3) {
+    s += '<circle cx="60" cy="26" r="16" fill="#ffd22e"/><rect x="0" y="76" width="400" height="14" fill="#ffe9a8"/>';
+    for (let i = 0; i < 4; i++) { const x = 110 + i * 78 + r() * 18;
+      s += '<path d="M' + x + ' 90 Q' + (x + 6) + ' 60 ' + (x + 2) + ' 40" stroke="#9a6a3a" stroke-width="5" fill="none"/>';
+      [[-18, -4], [-8, -12], [8, -12], [20, -2]].forEach(function (d) { s += '<path d="M' + (x + 2) + ' 40 Q' + (x + 2 + d[0] / 2) + ' ' + (40 + d[1] - 8) + ' ' + (x + 2 + d[0]) + ' ' + (40 + d[1] + 8) + '" stroke="#2fd16a" stroke-width="6" fill="none" stroke-linecap="round"/>'; }); }
+  } else {
+    s += '<ellipse cx="80" cy="96" rx="140" ry="40" fill="#7ad65c"/><ellipse cx="300" cy="100" rx="170" ry="44" fill="#62c94a"/>';
+    for (let i = 0; i < 16; i++) { const x = r() * 400, y = 60 + r() * 26;
+      s += '<circle cx="' + x + '" cy="' + y + '" r="3.2" fill="' + pastel[i % pastel.length] + '"/><circle cx="' + x + '" cy="' + y + '" r="1.2" fill="#fff"/>'; }
+    s += '<circle cx="350" cy="22" r="14" fill="#ffd22e"/>';
   }
   return s + '</svg>';
 }
 
 // ===== levels.js =====
-// Spark Bus - LEVEL department: generator (always solvable), state machine, solver/hint.
+// Spark Bus - LEVEL department: shape-art layouts (always solvable), belt queue, state machine, hint solver.
 
 function bj_rng(seed) {
   let a = seed >>> 0;
@@ -250,97 +202,104 @@ function bj_rng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+const BJ_KINDS = ['square', 'circle', 'diamond', 'tree', 'heart', 'ring', 'star', 'cross'];
+const BJ_DENS = { square: 0.9, circle: 0.72, diamond: 0.5, tree: 0.5, heart: 0.58, ring: 0.5, star: 0.45, cross: 0.5 };
+function bj_inside(kind, x, y) {
+  const d2 = x * x + y * y;
+  switch (kind) {
+    case 'square': return true;
+    case 'circle': return d2 <= 1;
+    case 'diamond': return Math.abs(x) + Math.abs(y) <= 1.05;
+    case 'tree': return y <= 0.62 ? Math.abs(x) <= (y + 1) / 1.62 * 0.98 : Math.abs(x) <= 0.2;
+    case 'heart': { const X = x * 1.2, Y = -y * 1.15 + 0.2, t = X * X + Y * Y - 1; return t * t * t - X * X * Y * Y * Y <= 0; }
+    case 'ring': return d2 <= 1 && d2 >= 0.16;
+    case 'star': { const a = Math.atan2(y, x), lim = 0.42 + 0.6 * Math.pow(Math.abs(Math.cos(2.5 * (a + Math.PI / 2))), 1.4); return Math.sqrt(d2) <= lim; }
+    default: return Math.abs(x) <= 0.36 || Math.abs(y) <= 0.36;
+  }
+}
 function bj_params(lv) {
-  const n = Math.min(16, 4 + Math.floor((lv - 1) * 0.25));
-  return {
-    n: n,
-    C: lv < 4 ? 4 : lv < 12 ? 5 : lv < 28 ? 6 : 7,
-    R: lv < 4 ? 5 : lv < 12 ? 6 : lv < 28 ? 7 : 8,
-    k: Math.min(n, Math.min(8, 3 + Math.floor((lv - 1) / 5))),
-    B: lv >= 48 ? 2 : 3,
-    W: lv < 6 ? 7 : lv < 12 ? 6 : lv < 22 ? 5 : 4,
-    spread: Math.min(3 * n, 2 + Math.floor(lv * 0.9)),
-    greedy: Math.min(0.97, 0.15 + lv / 40)
-  };
+  const hard = lv % 10 === 0 && lv > 0;
+  let n = Math.min(64, Math.round(5 + (lv - 1) * 1.1));
+  if (hard) n = Math.min(72, Math.round(n * 1.2));
+  const B = lv < 8 ? 6 : lv < 25 ? 5 : 4;
+  const k = Math.min(8, 3 + Math.floor((lv - 1) / 6));
+  const w = hard ? B : Math.max(1, Math.min(B - 1, 1 + Math.floor(lv / 5)));
+  const kind = lv === 1 ? 'square' : lv === 2 ? 'circle' : lv === 3 ? 'diamond' : BJ_KINDS[(lv - 1) % BJ_KINDS.length];
+  return { lv: lv, n: n, B: B, k: Math.min(k, n), w: w, kind: kind, hard: hard };
 }
-function bj_cellsOf(b) {
-  const out = [];
-  for (let i = 0; i < b.len; i++) out.push(b.hor ? [b.r, b.c + i] : [b.r + i, b.c]);
-  return out;
+function bj_dims(P) {
+  const area = P.n * 2 / (BJ_DENS[P.kind] * 0.85);
+  const C = Math.min(11, Math.max(5, Math.round(Math.sqrt(area * 0.8))));
+  const R = Math.min(13, Math.max(6, Math.ceil(area / C)));
+  return { R: R, C: C };
 }
-function bj_pathOf(b, R, C) {
-  const out = [];
-  if (b.hor) {
-    if (b.dir > 0) for (let c = b.c + b.len; c < C; c++) out.push([b.r, c]);
-    else for (let c = b.c - 1; c >= 0; c--) out.push([b.r, c]);
-  } else {
-    if (b.dir > 0) for (let r = b.r + b.len; r < R; r++) out.push([r, b.c]);
-    else for (let r = b.r - 1; r >= 0; r--) out.push([r, b.c]);
+function bj_layout(P, R, C, rng) {
+  const occ = []; for (let r = 0; r < R; r++) occ.push(new Array(C).fill(-1));
+  const cells = [];
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+    const x = (c + 0.5) / C * 2 - 1, y = (r + 0.5) / R * 2 - 1;
+    if (bj_inside(P.kind, x, y)) cells.push({ r: r, c: c, d: Math.sqrt(x * x + y * y) + rng() * 0.16 });
   }
-  return out;
-}
-function bj_layout(P, rng, greedyOn) {
-  const R = P.R, C = P.C, placed = [], occ = {};
-  for (let i = 0; i < P.n; i++) {
-    const cand = [];
-    for (let len = 2; len <= 3; len++) for (let hor = 0; hor < 2; hor++) for (let dir = -1; dir <= 1; dir += 2) {
-      const maxr = hor ? R : R - len + 1, maxc = hor ? C - len + 1 : C;
-      for (let r = 0; r < maxr; r++) for (let c = 0; c < maxc; c++) {
-        const b = { r: r, c: c, len: len, hor: !!hor, dir: dir };
-        const cells = bj_cellsOf(b);
-        if (cells.some(function (p) { return occ[p[0] * 100 + p[1]] !== undefined; })) continue;
-        const path = bj_pathOf(b, R, C);
-        if (path.some(function (p) { return occ[p[0] * 100 + p[1]] !== undefined; })) continue;
-        let score = 0;
-        placed.forEach(function (o) {
-          if (bj_pathOf(o, R, C).some(function (p) { return cells.some(function (q) { return q[0] === p[0] && q[1] === p[1]; }); })) score++;
-        });
-        cand.push({ b: b, score: score + rng() * 0.9 });
-      }
-    }
-    if (!cand.length) break;
-    cand.sort(function (x, y) { return y.score - x.score; });
-    let pick;
-    if (rng() < greedyOn) pick = cand[Math.min(cand.length - 1, Math.floor(rng() * Math.min(4, cand.length)))];
-    else pick = cand[Math.floor(rng() * cand.length)];
-    pick.b.id = i; placed.push(pick.b);
-    bj_cellsOf(pick.b).forEach(function (p) { occ[p[0] * 100 + p[1]] = i; });
+  cells.sort(function (a, b) { return a.d - b.d; });
+  const cars = [];
+  function ok(r, c) { return r >= 0 && r < R && c >= 0 && c < C && occ[r][c] < 0; }
+  function inMask(r, c) { return bj_inside(P.kind, (c + 0.5) / C * 2 - 1, (r + 0.5) / R * 2 - 1); }
+  function pathLen(r, c, hor, dir) { // from the cell beyond the domino end; returns -1 if blocked
+    let n = 0;
+    if (hor) { let cc = dir > 0 ? c + 2 : c - 1; while (cc >= 0 && cc < C) { if (occ[r][cc] >= 0) return -1; n++; cc += dir; } }
+    else { let rr = dir > 0 ? r + 2 : r - 1; while (rr >= 0 && rr < R) { if (occ[rr][c] >= 0) return -1; n++; rr += dir; } }
+    return n;
   }
-  return placed;
-}
-function bj_finishLevel(P, buses, rng, spread, pal) {
-  const n = buses.length, R = P.R, C = P.C;
-  const ks = Math.min(P.k, n), cols = [];
-  for (let i = 0; i < n; i++) cols.push(i % ks);
-  // shuffle colours
-  for (let i = n - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = cols[i]; cols[i] = cols[j]; cols[j] = t; }
-  buses.forEach(function (b, i) { b.color = cols[i]; });
-  // blockers (static): buses whose cells lie on my path
-  const blk = [];
-  buses.forEach(function (b) {
-    const path = bj_pathOf(b, R, C); let m = 0;
-    buses.forEach(function (o) {
-      if (o.id === b.id) return;
-      if (bj_cellsOf(o).some(function (q) { return path.some(function (p) { return p[0] === q[0] && p[1] === q[1]; }); })) m |= (1 << o.id);
+  for (let i = 0; i < cells.length && cars.length < P.n; i++) {
+    const cr = cells[i].r, cc = cells[i].c;
+    if (occ[cr][cc] >= 0) continue;
+    const opts = [];
+    // domino anchored at its top-left cell (r,c): horizontal covers (r,c),(r,c+1); vertical (r,c),(r+1,c)
+    [[cr, cc, 1], [cr, cc - 1, 1], [cr, cc, 0], [cr - 1, cc, 0]].forEach(function (o) {
+      const r = o[0], c = o[1], hor = o[2] === 1;
+      const r2 = hor ? r : r + 1, c2 = hor ? c + 1 : c;
+      if (!ok(r, c) || !ok(r2, c2) || !inMask(r, c) || !inMask(r2, c2)) return;
+      [-1, 1].forEach(function (dir) { const L = pathLen(r, c, hor, dir); if (L >= 0) opts.push({ r: r, c: c, hor: hor, dir: dir, L: L }); });
     });
-    blk.push(m);
-  });
-  // intended exit order = reverse placement order
-  const q = [];
-  for (let i = n - 1; i >= 0; i--) for (let s = 0; s < 3; s++) q.push(buses[i].color);
-  const swaps = Math.floor(q.length * 1.3);
-  for (let t = 0; t < swaps && spread > 0; t++) {
-    const i = Math.floor(rng() * q.length), j = Math.max(0, Math.min(q.length - 1, i + Math.floor((rng() - 0.5) * 2 * spread)));
-    const x = q[i]; q[i] = q[j]; q[j] = x;
+    if (!opts.length) continue;
+    let pick;
+    if (rng() < 0.6) { opts.sort(function (a, b) { return a.L - b.L + (rng() - 0.5) * 2; }); pick = opts[0]; }
+    else pick = opts[Math.floor(rng() * opts.length)];
+    const id = cars.length;
+    cars.push({ id: id, r: pick.r, c: pick.c, hor: pick.hor, dir: pick.dir });
+    occ[pick.r][pick.c] = id; occ[pick.hor ? pick.r : pick.r + 1][pick.hor ? pick.c + 1 : pick.c] = id;
   }
-  return { R: R, C: C, n: n, buses: buses, blk: blk, q: q, B: P.B, W: P.W };
+  return { cars: cars, occ: occ };
+}
+function bj_buildLevel(P, rng) {
+  const dm = bj_dims(P), R = dm.R, C = dm.C, lay = bj_layout(P, R, C, rng), cars = lay.cars, occ = lay.occ, n = cars.length;
+  const ks = Math.min(P.k, n);
+  cars.forEach(function (b, i) { b.color = Math.floor(rng() * ks); });
+  for (let i = 0; i < ks && i < n; i++) cars[i].color = i; // make sure all colours exist
+  // blockers (static): cars on my path in the final picture
+  const blk = cars.map(function (b) {
+    const out = [];
+    if (b.hor) { let cc = b.dir > 0 ? b.c + 2 : b.c - 1; while (cc >= 0 && cc < C) { if (occ[b.r][cc] >= 0 && out.indexOf(occ[b.r][cc]) < 0) out.push(occ[b.r][cc]); cc += b.dir; } }
+    else { let rr = b.dir > 0 ? b.r + 2 : b.r - 1; while (rr >= 0 && rr < R) { if (occ[rr][b.c] >= 0 && out.indexOf(occ[rr][b.c]) < 0) out.push(occ[rr][b.c]); rr += b.dir; } }
+    return out;
+  });
+  // belt queue: exit order = reverse placement; at most `w` cars are "open" at the same time
+  const order = []; for (let i = n - 1; i >= 0; i--) order.push(i);
+  const left = {}; order.forEach(function (id) { left[id] = 3; });
+  const active = order.slice(0, P.w); let nextIdx = P.w; const q = [];
+  while (active.length) {
+    const j = Math.floor(rng() * active.length), id = active[j];
+    q.push(cars[id].color); left[id]--;
+    if (left[id] === 0) { active.splice(j, 1); if (nextIdx < order.length) active.push(order[nextIdx++]); }
+  }
+  return { lv: P.lv, R: R, C: C, n: n, cars: cars, blk: blk, q: q, B: P.B, kind: P.kind, hard: P.hard, w: P.w };
 }
 function bj_newState(L) {
   const bays = []; for (let i = 0; i < L.B; i++) bays.push(null);
-  return { L: L, exited: 0, qi: 0, wait: [], bays: bays, B: L.B, W: L.W, done: 0, q: L.q };
+  return { L: L, ex: new Uint8Array(L.n), qi: 0, bays: bays, B: L.B, done: 0, q: L.q.slice() };
 }
 function bj_clone(S) {
-  return { L: S.L, exited: S.exited, qi: S.qi, wait: S.wait.slice(), bays: S.bays.map(function (b) { return b ? { id: b.id, col: b.col, n: b.n } : null; }), B: S.B, W: S.W, done: S.done, q: S.q };
+  return { L: S.L, ex: S.ex.slice(), qi: S.qi, bays: S.bays.map(function (b) { return b ? { id: b.id, col: b.col, n: b.n } : null; }), B: S.B, done: S.done, q: S.q };
 }
 function bj_bayFor(S, col) {
   for (let b = 0; b < S.B; b++) { const x = S.bays[b]; if (x && x.col === col && x.n < 3) return b; }
@@ -348,53 +307,48 @@ function bj_bayFor(S, col) {
 }
 function bj_step(S) {
   for (let b = 0; b < S.B; b++) { const x = S.bays[b]; if (x && x.n >= 3) { S.bays[b] = null; S.done++; return { t: 'depart', bay: b, id: x.id, col: x.col }; } }
-  for (let i = 0; i < S.wait.length; i++) {
-    const b = bj_bayFor(S, S.wait[i]);
-    if (b >= 0) { const col = S.wait[i]; S.wait.splice(i, 1); S.bays[b].n++; return { t: 'wboard', bay: b, col: col, slot: i }; }
-  }
   if (S.qi < S.q.length) {
     const col = S.q[S.qi], b = bj_bayFor(S, col);
-    if (b >= 0) { S.qi++; S.bays[b].n++; return { t: 'board', bay: b, col: col }; }
-    if (S.wait.length < S.W) { S.qi++; S.wait.push(col); return { t: 'wait', col: col }; }
+    if (b >= 0) { const bi = S.qi; S.qi++; S.bays[b].n++; return { t: 'board', bay: b, col: col, ball: bi }; }
   }
   return null;
 }
 function bj_isFree(S, id) {
-  return !((S.exited >> id) & 1) && (S.exited & S.L.blk[id]) === S.L.blk[id];
+  if (S.ex[id]) return false;
+  const bl = S.L.blk[id];
+  for (let i = 0; i < bl.length; i++) if (!S.ex[bl[i]]) return false;
+  return true;
 }
-function bj_freeBuses(S) {
-  const out = []; for (let i = 0; i < S.L.n; i++) if (bj_isFree(S, i)) out.push(i); return out;
-}
+function bj_freeCars(S) { const out = []; for (let i = 0; i < S.L.n; i++) if (bj_isFree(S, i)) out.push(i); return out; }
 function bj_freeBays(S) { let c = 0; S.bays.forEach(function (b) { if (!b) c++; }); return c; }
 function bj_dock(S, id) {
   const idx = S.bays.indexOf(null);
-  S.bays[idx] = { id: id, col: S.L.buses[id].color, n: 0 };
-  S.exited |= (1 << id);
+  S.bays[idx] = { id: id, col: S.L.cars[id].color, n: 0 };
+  S.ex[id] = 1;
+  return idx;
 }
-// 'win' | 'lose' | 'play'  (call after bj_step returned null)
-function bj_status(S) {
+function bj_status(S) { // call after bj_step returned null
   if (S.done === S.L.n) return 'win';
-  if (bj_freeBays(S) > 0 && bj_freeBuses(S).length > 0) return 'play';
-  return 'lose';
+  if (bj_freeBays(S) === 0) return 'lose';
+  return 'play';
 }
 function bj_solve(S0, cap) {
   const memo = {}; let nodes = 0, over = false;
-  function key(S) {
-    return S.exited + '|' + S.qi + '|' + S.wait.slice().sort().join('') + '|' + S.bays.map(function (b) { return b ? b.col + '.' + b.n : '-'; }).sort().join(',');
-  }
+  function key(S) { return S.qi + '|' + Array.prototype.join.call(S.ex, '') + '|' + S.bays.map(function (b) { return b ? b.col + '.' + b.n : '-'; }).sort().join(','); }
   function rec(S) {
     while (bj_step(S));
     if (S.done === S.L.n) return [];
     if (bj_status(S) === 'lose') return null;
     const k = key(S); if (memo[k]) return null; memo[k] = 1;
     if (++nodes > cap) { over = true; return null; }
-    const c = bj_freeBuses(S);
-    const soon = function (col) {
-      if (S.wait.indexOf(col) >= 0) return -1;
+    const front = S.q[S.qi], c = bj_freeCars(S);
+    const score = function (id) {
+      const col = S.L.cars[id].color;
+      if (col === front) return -1;
       for (let i = S.qi; i < S.q.length; i++) if (S.q[i] === col) return i - S.qi;
-      return 999;
+      return 9999;
     };
-    c.sort(function (a, b) { return soon(S.L.buses[a].color) - soon(S.L.buses[b].color); });
+    c.sort(function (a, b) { return score(a) - score(b); });
     for (let i = 0; i < c.length; i++) {
       const S2 = bj_clone(S); bj_dock(S2, c[i]);
       const r = rec(S2);
@@ -403,32 +357,28 @@ function bj_solve(S0, cap) {
     }
     return null;
   }
-  const r = rec(bj_clone(S0));
-  return r;
+  return rec(bj_clone(S0));
+}
+function bj_hint(S) {
+  const sol = bj_solve(S, 12000);
+  if (sol && sol.length) return sol[0];
+  const c = bj_freeCars(S); if (!c.length) return -1;
+  const front = S.q[S.qi];
+  for (let i = 0; i < c.length; i++) if (S.L.cars[c[i]].color === front) return c[i];
+  return c[0];
 }
 const BJ_CACHE = {};
 function bj_gen(lv) {
   if (BJ_CACHE[lv]) return BJ_CACHE[lv];
-  const P0 = bj_params(lv);
-  for (let attempt = 0; attempt < 60; attempt++) {
-    const rng = bj_rng(lv * 7919 + attempt * 104729 + 17);
-    const P = Object.assign({}, P0);
-    if (attempt > 25) P.B = 3;
-    const spread = Math.max(0, Math.round(P.spread * Math.pow(0.88, attempt)));
-    const buses = bj_layout(P, rng, attempt > 40 ? 0.2 : P.greedy);
-    if (buses.length < Math.max(3, P.n - 2)) continue;
-    const L = bj_finishLevel(P, buses, rng, spread);
-    const sol = bj_solve(bj_newState(L), 25000);
-    if (sol) { L.lv = lv; L.sol = sol; BJ_CACHE[lv] = L; return L; }
+  const P = bj_params(lv);
+  let best = null;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const L = bj_buildLevel(P, bj_rng(lv * 7919 + attempt * 104729 + 17));
+    if (!best || L.n > best.n) best = L;
+    if (L.n >= P.n * 0.8 || attempt === 11) { best = L.n >= (best ? best.n : 0) ? L : best; break; }
   }
-  // fallback: tiny easy level
-  const rng = bj_rng(lv + 1), P = { n: 4, C: 4, R: 5, k: 3, B: 3, W: 7, spread: 0, greedy: 0.1 };
-  for (let a = 0; a < 50; a++) {
-    const L = bj_finishLevel(P, bj_layout(P, bj_rng(lv * 31 + a), 0.1), bj_rng(lv + a), 0);
-    const sol = bj_solve(bj_newState(L), 25000);
-    if (sol) { L.lv = lv; L.sol = sol; BJ_CACHE[lv] = L; return L; }
-  }
-  return null;
+  BJ_CACHE[lv] = best;
+  return best;
 }
 
 // ===== audio.js =====
@@ -462,12 +412,13 @@ function bja_blocked() { bja_tone(140, 0, 0.12, 'sawtooth', 0.08); }
 function bja_pop() { bja_tone(700, 0, 0.05, 'sine', 0.07); }
 
 // ===== game.js =====
-// Spark Bus - PROGRAMMER department: screens, shop, daily reward, play loop.
+// Spark Bus - PROGRAMMER department: screens, belt, slots, shop, daily reward, play loop.
 function bjLd(k, d) { try { const v = localStorage.getItem('sparkbus_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
 function bjSv(k, v) { try { localStorage.setItem('sparkbus_' + k, JSON.stringify(v)); } catch (e) { } }
 const BJS = {
   coins: bjLd('coins', 0), lvl: bjLd('lvl', 1), skin: bjLd('skin', 'classic'), skins: bjLd('skins', ['classic']),
-  pal: bjLd('pal', 'neon'), pals: bjLd('pals', ['neon']), reward: bjLd('reward', ''), snd: bjLd('snd', true), tip1: bjLd('tip1', 0), tip2: bjLd('tip2', 0), tip3: bjLd('tip3', 0)
+  pal: bjLd('pal', 'fun'), pals: bjLd('pals', ['fun']), reward: bjLd('reward', ''), snd: bjLd('snd', true),
+  tip1: bjLd('tip1', 0), tip2: bjLd('tip2', 0), tip3: bjLd('tip3', 0)
 };
 const BJ_TESTPREM = /[?&]premium/.test(location.search);
 BJA.on = BJS.snd;
@@ -480,30 +431,28 @@ function bjToast(t) { const d = document.createElement('div'); d.className = 'to
 function bjModal(h) { const m = bjEl('modal'); m.innerHTML = '<div class="mbox">' + h + '</div>'; m.classList.add('on'); }
 function bjClose() { bjEl('modal').classList.remove('on'); }
 function bjCol(i) { const p = BJ_PALETTES.filter(function (x) { return x.id === BJS.pal; })[0] || BJ_PALETTES[0]; return p.c[i % p.c.length]; }
-function bjCity(lv) { return Math.floor((lv - 1) / 10) % BJ_CITIES.length; }
+function bjWorld(lv) { return Math.floor((lv - 1) / 10) % BJ_WORLDS.length; }
 function bjStop() { if (BJG) BJG.dead = true; BJG = null; }
 
 // ---------- home ----------
 function bjHome() {
   bjStop(); bjClose();
-  const lv = BJS.lvl, city = BJ_CITIES[bjCity(lv)], canReward = BJS.reward !== bjToday();
-  
+  const lv = BJS.lvl, w = BJ_WORLDS[bjWorld(lv)], canReward = BJS.reward !== bjToday();
   bjScr('<div class="top"><div class="pill">🪙 ' + BJS.coins + '</div><div class="row" style="flex:none;gap:8px"><div class="ib" onclick="bjLevels()">🗺️</div><div class="ib" onclick="bjSound()" id="sndb">' + (BJS.snd ? '🔊' : '🔇') + '</div></div></div>' +
-    '<div class="logo"><b>SPARK BUS</b><span>فُكّ الزحمة ووصّل الركاب</span></div>' +
-    '<div class="hero" style="background:linear-gradient(' + city.sky[0] + ',' + city.sky[1] + ')"><div style="position:absolute;left:0;right:0;top:40px;height:70px">' + bj_skylineSvg(bjCity(lv), 5) + '</div>' +
-    '<div style="position:absolute;left:0;right:0;bottom:0;height:34px;background:' + city.ground + '"></div><div class="hb">' + bj_busSvg(bjCol(0), BJS.skin, 2, -1) + '</div></div>' +
-    '<p class="mu" style="text-align:center;margin:2px">' + city.n + '</p>' +
+    '<div class="logo"><b>SPARK BUS</b><span>فُكّ الزحمة ووصّل الركاب 🚌</span></div>' +
+    '<div class="hero" style="background:linear-gradient(' + w.sky[0] + ',' + w.sky[1] + ')"><div class="sc">' + bj_sceneSvg(bjWorld(lv), 7) + '</div><div class="ground"></div>' +
+    [1, 2, 3].map(function (i) { return '<div class="hb h' + i + '">' + bj_carSvg(bjCol(i === 1 ? 0 : i === 2 ? 3 : 1), BJS.skin, -1) + '</div>'; }).join('') + '</div>' +
+    '<p class="mu" style="text-align:center;margin:2px">' + w.n + '</p>' +
     '<button class="btn" onclick="bjPlay(' + lv + ')">▶ العب - المرحلة ' + lv + '</button>' +
-    '<div class="row"><button class="btn vi" onclick="bjShop(\'skins\')">🚌 المتجر<small>أتوبيسات وألوان</small></button>' +
+    '<div class="row"><button class="btn bl" onclick="bjShop(\'skins\')">🚌 المتجر<small>أتوبيسات وألوان</small></button>' +
     (canReward ? '<button class="btn pk" onclick="bjReward()">🎁 مكافأة اليوم<small>+30 عملة</small></button>' : '<button class="btn gh" disabled>🎁 تم استلامها<small>ارجع بكرة</small></button>') + '</div>' +
-    '<p class="note">50 مرحلة في 5 مدن. كل مدينة 10 مراحل.</p>');
+    '<p class="note">مراحل لا تنتهي في 5 عوالم مبهجة. كل عالم 10 مراحل.</p>');
 }
 function bjSound() { BJS.snd = !BJS.snd; BJA.on = BJS.snd; bjSave('snd'); bjEl('sndb').textContent = BJS.snd ? '🔊' : '🔇'; bja_click(); }
 function bjReward() { BJS.coins += 30; BJS.reward = bjToday(); bjSave('coins'); bjSave('reward'); bja_coin(); bjHome(); bjToast('+30 عملة 🎁'); }
 function bjLevels() {
   const max = BJS.lvl; let h = '<h3>اختر مرحلة</h3><div class="lvgrid">';
-  const top = Math.max(50, max);
-  for (let i = 1; i <= top; i++) h += '<button ' + (i > max ? 'disabled ' : '') + (i === max ? 'class="cur" ' : '') + 'onclick="bjPlay(' + i + ')">' + i + '</button>';
+  for (let i = 1; i <= Math.max(50, max); i++) h += '<button ' + (i > max ? 'disabled ' : '') + (i === max ? 'class="cur" ' : '') + 'onclick="bjPlay(' + i + ')">' + i + '</button>';
   bjModal(h + '</div><button class="btn gh" onclick="bjClose()">إغلاق</button>');
 }
 
@@ -520,7 +469,7 @@ function bjShop(tab) {
     const own = bjOwned(tab, it);
     const status = own ? (cur === it.id ? 'مستخدم ✓' : 'اختيار') : it.prem ? '⭐ مميز - بعد النشر' : '🪙 ' + it.cost;
     h += '<div class="item ' + (cur === it.id ? 'on' : '') + '" onclick="bjBuy(\'' + tab + '\',\'' + it.id + '\')"><div class="pv">' +
-      (isS ? '<div class="bw">' + bj_busSvg(bjCol(1), it.id, 2, -1) + '</div>' : '<div class="sw">' + it.c.slice(0, 5).map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</div>') +
+      (isS ? '<div class="cw">' + bj_carSvg(bjCol(1), it.id, -1) + '</div>' : '<div class="sw">' + it.c.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</div>') +
       '</div><b>' + it.n + '</b><span>' + status + '</span></div>';
   });
   bjScr(h + '</div><p class="note">الأتوبيسات المميزة هتتفتح بفلوس حقيقية بعد النشر على جوجل بلاي.</p>');
@@ -537,122 +486,190 @@ function bjBuy(tab, id) {
 
 // ---------- play ----------
 const BJ_TIPS = {
-  1: '👆 اضغط على أتوبيس عشان يخرج من الزحمة. الركاب بيركبوا الأتوبيس اللي لونه زي لونهم.',
-  2: '🚧 الأتوبيس اللي قدامه أتوبيس تاني مش هيتحرك. اخرج الأول اللي في الطريق.',
-  3: '⏳ الراكب اللي ملقاش أتوبيس بيستنى في الصف. لو الصف اتملا بتخسر!'
+  1: '👆 اضغط على أتوبيس عشان يخرج للمحطة. السهم بيوريك اتجاه خروجه، ولازم الطريق قدامه يكون فاضي.',
+  2: '🎈 الركاب (الكور الملونة) بيركبوا الأتوبيس اللي لونه زي لونهم. كل أتوبيس بياخد 3 ركاب ويمشي.',
+  3: '⚠️ لو المحطات اتملت وأول راكب مالوش أتوبيس بلونه، بتخسر. فكّر في ترتيب الخروج!'
 };
+const BJ_SP = 17, BJ_BD = 16;
+function bjPathPts(aw) {
+  const xl = 36, xr = aw - 36, y1 = 22, y2 = 60, y3 = 98, rad = 19, cx = aw / 2, pts = [];
+  function line(x0, y0, x1, y1_) { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1_ - y0))); for (let i = 0; i < n; i++) pts.push([x0 + (x1 - x0) * i / n, y0 + (y1_ - y0) * i / n]); }
+  function arc(cxx, cyy, sgn) { const n = Math.round(Math.PI * rad); for (let i = 0; i < n; i++) { const t = Math.PI * i / n; pts.push([cxx + sgn * rad * Math.sin(t), cyy + rad * Math.cos(t)]); } }
+  line(cx, y3, xr, y3); arc(xr, (y3 + y2) / 2, 1); line(xr, y2, xl, y2); arc(xl, (y2 + y1) / 2, -1); line(xl, y1, xr, y1);
+  return pts;
+}
 function bjPlay(lv) {
   bjClose(); bjStop();
   const L = bj_gen(lv); if (!L) { bjToast('حصلت مشكلة في المرحلة'); return; }
-  BJG = { lv: lv, L: L, S: bj_newState(L), busy: false, over: false, earned: 0, hint: -1, last: null, dead: false, hintsUsed: 0 };
-  bjRender();
+  BJG = { lv: lv, L: L, S: bj_newState(L), busy: false, over: false, earned: 0, dead: false, vis: [], extra: false, pull: false };
+  for (let i = 0; i < L.B; i++) BJG.vis.push(null);
+  bjBuild();
 }
-function bjRender() {
-  const G = BJG; if (!G || G.dead) return;
-  const S = G.S, L = G.L, city = BJ_CITIES[bjCity(G.lv)];
-  const aw = Math.min(window.innerWidth, 480) - 32, ah = window.innerHeight - 370;
-  const s = Math.max(30, Math.min(62, Math.floor(Math.min(aw / L.C, ah / L.R))));
-  let h = '<div class="top"><div class="ib" onclick="bjHome()">✕</div><div class="lvbadge">المرحلة ' + G.lv + '<small>' + city.n + '</small></div><div class="pill">🪙 ' + BJS.coins + '</div></div>';
-  h += '<div class="sky" style="background:linear-gradient(' + city.sky[0] + ',' + city.sky[1] + ')">' + bj_skylineSvg(bjCity(G.lv), G.lv) + '</div>';
-  // queue
-  const left = S.q.length - S.qi;
-  h += '<div class="qrow" dir="ltr"><span class="lab">الدور ▶</span>';
-  for (let i = 0; i < Math.min(9, left); i++) h += '<div class="px' + (i === 0 ? ' first' : '') + '">' + bj_paxSvg(bjCol(S.q[S.qi + i])) + '</div>';
-  if (left > 9) h += '<span class="qmore">+' + (left - 9) + '</span>';
-  if (!left) h += '<span class="lab">الدور فاضي</span>';
-  h += '</div>';
-  // bays
-  h += '<div class="bays" dir="ltr">';
-  for (let b = 0; b < S.B; b++) {
-    const x = S.bays[b], ev = G.last, pop = ev && ev.bay === b && (ev.t === 'board' || ev.t === 'wboard');
-    if (x) h += '<div class="bay has' + (pop ? ' pop' : '') + '"><div class="bb">' + bj_busSvg(bjCol(x.col), BJS.skin, 2, x.n) + '</div></div>';
-    else if (ev && ev.t === 'depart' && ev.bay === b) h += '<div class="bay"><div class="leaving"><div class="bb">' + bj_busSvg(bjCol(ev.col), BJS.skin, 2, 3) + '</div></div></div>';
-    else h += '<div class="bay">محطة</div>';
-  }
-  h += '</div>';
-  // waiting
-  h += '<div class="wait" dir="ltr"><span class="lab">الانتظار</span>';
-  for (let i = 0; i < S.W; i++) {
-    const c = S.wait[i], full = S.wait.length >= S.W;
-    h += '<div class="ws' + (c !== undefined ? ' f' : '') + (full ? ' warn' : '') + (G.last && G.last.t === 'wait' && i === S.wait.length - 1 ? ' pop' : '') + '">' + (c !== undefined ? bj_paxSvg(bjCol(c)) : '') + '</div>';
-  }
-  h += '</div>';
-  // lot
-  h += '<div class="lot" style="width:' + (L.C * s) + 'px;height:' + (L.R * s) + 'px;background:' + city.ground + ';background-image:linear-gradient(' + city.line + '33 1px,transparent 1px),linear-gradient(90deg,' + city.line + '33 1px,transparent 1px);background-size:' + s + 'px ' + s + 'px">';
-  L.buses.forEach(function (b) {
-    if ((S.exited >> b.id) & 1) return;
-    const bw = b.len * s, cx = b.hor ? (b.c + b.len / 2) * s : (b.c + 0.5) * s, cy = b.hor ? (b.r + 0.5) * s : (b.r + b.len / 2) * s;
-    const deg = b.hor ? (b.dir > 0 ? 0 : 180) : (b.dir > 0 ? 90 : 270);
-    h += '<div class="bus' + (G.hint === b.id ? ' hint' : '') + '" id="bus' + b.id + '" onclick="bjTap(' + b.id + ')" style="left:' + (cx - bw / 2) + 'px;top:' + (cy - s / 2) + 'px;width:' + bw + 'px;height:' + s + 'px;transform:rotate(' + deg + 'deg)">' + bj_busSvg(bjCol(b.color), BJS.skin, b.len, -1) + '</div>';
-  });
-  h += '</div>';
+function bjBuild() {
+  const G = BJG, L = G.L, w = BJ_WORLDS[bjWorld(G.lv)];
+  const aw = Math.min(window.innerWidth, 480) - 28, sceneH = window.innerHeight < 720 ? 52 : 74, beltH = 120;
+  const sw = Math.min(62, Math.floor((aw - 16 - 7 * (L.B)) / (L.B + 1))), sh = Math.round(sw * 1.45);
+  const avail = window.innerHeight - (44 + sceneH + beltH + sh + 16 + 78 + 96);
+  const s = Math.max(18, Math.min(44, Math.floor(Math.min(aw / L.C, avail / L.R))));
+  G.s = s; G.aw = aw; G.sw = sw; G.sh = sh;
+  G.pts = bjPathPts(aw); G.maxVis = Math.floor((G.pts.length - 1) / BJ_SP) + 1;
+  let h = '<div class="top"><div class="ib" onclick="bjHome()">🏠</div><div class="lvbadge">المرحلة ' + G.lv + (L.hard ? '<br><span class="hardb">🔥 مرحلة صعبة جداً</span>' : '<small>' + w.n + '</small>') + '</div><div class="pill" id="coinp">🪙 ' + BJS.coins + '</div></div>';
+  h += '<div class="scene" style="height:' + sceneH + 'px;background:linear-gradient(' + w.sky[0] + ',' + w.sky[1] + ')">' + bj_sceneSvg(bjWorld(G.lv), G.lv) + '</div>';
+  h += '<div class="gm" id="gm"><div class="belt" id="belt" style="height:' + beltH + 'px"><svg class="tr" viewBox="0 0 ' + aw + ' ' + beltH + '" preserveAspectRatio="none">';
+  let d = 'M'; for (let i = 0; i < G.pts.length; i += 4) d += (i ? 'L' : '') + G.pts[i][0].toFixed(1) + ' ' + G.pts[i][1].toFixed(1);
+  h += '<path d="' + d + '" fill="none" stroke="#c4d6f2" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  h += '<div id="balls"></div><div class="arrowf" style="left:' + (aw / 2 - 6) + 'px;top:' + (98 + 9) + 'px">▼</div><div class="bcount" id="bcount"></div></div>';
+  h += '<div class="slots" id="slots"></div>';
+  h += '<div class="lot" id="lot" style="width:' + (L.C * s) + 'px;height:' + (L.R * s) + 'px;background:' + w.ground + ';background-image:linear-gradient(' + w.line + '88 1px,transparent 1px),linear-gradient(90deg,' + w.line + '88 1px,transparent 1px);background-size:' + s + 'px ' + s + 'px"></div></div>';
   if (BJ_TIPS[G.lv] && !BJS['tip' + G.lv]) h += '<div class="tip">' + BJ_TIPS[G.lv] + '</div>';
-  h += '<div class="tools"><button onclick="bjPlay(' + G.lv + ')">🔄 إعادة</button><button onclick="bjHint()">💡 تلميح · 20 🪙</button></div>';
+  h += '<div class="tools"><button onclick="bjPlay(' + G.lv + ')"><b>🔄</b>إعادة</button><button onclick="bjHint()"><b>💡</b>تلميح · 20</button><button onclick="bjExtra()"><b>➕</b>محطة · 40</button><button onclick="bjPull()"><b>🧲</b>سحب · 30</button></div>';
   bjScr(h);
-  G.s = s;
+  // cars
+  let ch = '';
+  L.cars.forEach(function (b) {
+    const cx = b.hor ? (b.c + 1) * s : (b.c + 0.5) * s, cy = b.hor ? (b.r + 0.5) * s : (b.r + 1) * s;
+    const deg = b.hor ? (b.dir > 0 ? 90 : 270) : (b.dir > 0 ? 180 : 0);
+    ch += '<div class="car" id="car' + b.id + '" onclick="bjTap(' + b.id + ')" style="left:' + (cx - s / 2) + 'px;top:' + (cy - s) + 'px;width:' + s + 'px;height:' + (2 * s) + 'px;transform:rotate(' + deg + 'deg)">' + bj_carSvg(bjCol(b.color), BJS.skin, -1) + '</div>';
+  });
+  bjEl('lot').innerHTML = ch;
+  // balls
+  let bh = '';
+  L.q.forEach(function (c, i) { bh += '<div class="ball" id="ball' + i + '" style="width:' + BJ_BD + 'px;height:' + BJ_BD + 'px;background:' + bjCol(c) + ';display:none"></div>'; });
+  bjEl('balls').innerHTML = bh; G.balls = []; for (let i = 0; i < L.q.length; i++) G.balls.push(bjEl('ball' + i));
+  bjSlotsBuild(); bjBelt();
+}
+function bjBelt() {
+  const G = BJG; if (!G || G.dead) return;
+  const S = G.S, q = S.q, lo = Math.max(0, S.qi - 2), hi = Math.min(q.length, S.qi + G.maxVis + 2);
+  for (let i = lo; i < hi; i++) {
+    const j = i - S.qi, el = G.balls[i];
+    if (j < 0 || j >= G.maxVis) { el.style.display = 'none'; continue; }
+    const p = G.pts[Math.min(G.pts.length - 1, j * BJ_SP)];
+    el.style.display = 'block'; el.style.transform = 'translate(' + (p[0] - BJ_BD / 2) + 'px,' + (p[1] - BJ_BD / 2) + 'px)';
+  }
+  const left = q.length - S.qi;
+  bjEl('bcount').textContent = left > G.maxVis ? 'باقي ' + left + ' راكب' : (left ? left + ' راكب' : 'خلصوا ✓');
+}
+function bjSlotsBuild() {
+  const G = BJG, B = G.S.B; let h = '';
+  for (let b = 0; b < B; b++) h += '<div class="slot" id="slot' + b + '" style="width:' + G.sw + 'px;height:' + G.sh + 'px"></div>';
+  bjEl('slots').innerHTML = h;
+  for (let b = 0; b < B; b++) bjSlot(b, false);
+}
+function bjSlot(b, pop) {
+  const G = BJG; if (!G) return; const el = bjEl('slot' + b); if (!el) return;
+  const x = G.vis[b];
+  el.innerHTML = x ? '<div class="cv">' + bj_carSvg(bjCol(x.col), BJS.skin, x.n) + '</div>' : '';
+  if (pop) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+}
+function bjCenter(el) { return [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2]; }
+function bjFly(html, w, h, x, y, rot, tx, ty, sc, ms, cb) {
+  const G = BJG; const gm = bjEl('gm'); if (!gm) return;
+  const f = document.createElement('div'); f.className = 'fly';
+  f.style.cssText = 'left:' + (x - w / 2) + 'px;top:' + (y - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px;transform:rotate(' + rot + 'deg);transition-duration:' + ms + 'ms';
+  f.innerHTML = html; gm.appendChild(f); void f.offsetWidth;
+  f.style.transform = 'translate(' + (tx - x) + 'px,' + (ty - y) + 'px) rotate(0deg) scale(' + sc + ')';
+  setTimeout(function () { f.remove(); if (cb && BJG === G) cb(); }, ms);
 }
 function bjTap(id) {
   const G = BJG; if (!G || G.busy || G.over) return;
-  const S = G.S, el = bjEl('bus' + id);
-  if (BJ_TIPS[G.lv]) BJS['tip' + G.lv] = 1;
+  const S = G.S, el = bjEl('car' + id);
+  if (BJ_TIPS[G.lv]) { BJS['tip' + G.lv] = 1; }
   if (!bj_isFree(S, id)) { bja_blocked(); if (el) { el.classList.add('shake'); setTimeout(function () { el && el.classList.remove('shake'); }, 300); } return; }
-  if (bj_freeBays(S) === 0) { bja_blocked(); bjToast('المحطة ممتلئة'); return; }
-  G.busy = true; G.hint = -1; bja_honk();
-  const b = G.L.buses[id], s = G.s, L = G.L;
-  let dx = 0, dy = 0;
-  if (b.hor) dx = b.dir > 0 ? (L.C - b.c) * s + 10 : -(b.c + b.len) * s - 10;
-  else dy = b.dir > 0 ? (L.R - b.r) * s + 10 : -(b.r + b.len) * s - 10;
-  const deg = b.hor ? (b.dir > 0 ? 0 : 180) : (b.dir > 0 ? 90 : 270);
-  if (el) el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + deg + 'deg)';
-  setTimeout(function () {
-    if (!BJG || BJG !== G) return;
-    bj_dock(S, id); G.last = null; bjRender(); bjRun();
-  }, 460);
+  if (bj_freeBays(S) === 0) { bja_blocked(); bjToast('المحطات كلها ممتلئة'); return; }
+  G.busy = true; bja_honk();
+  const b = G.L.cars[id], s = G.s, lot = bjEl('lot');
+  const cx = b.hor ? (b.c + 1) * s : (b.c + 0.5) * s, cy = b.hor ? (b.r + 0.5) * s : (b.r + 1) * s;
+  const deg = b.hor ? (b.dir > 0 ? 90 : 270) : (b.dir > 0 ? 180 : 0);
+  const bay = S.bays.indexOf(null), slot = bjEl('slot' + bay), tc = bjCenter(slot);
+  const sc = (G.sh * 0.92) / (2 * s);
+  if (el) el.remove();
+  bjFly(bj_carSvg(bjCol(b.color), BJS.skin, -1), s, 2 * s, lot.offsetLeft + cx, lot.offsetTop + cy, deg, tc[0], tc[1], sc, 360, function () {
+    const idx = bj_dock(S, id);
+    G.vis[idx] = { id: id, col: b.color, n: 0 }; bjSlot(idx, true);
+    bjRun();
+  });
 }
 function bjRun() {
   const G = BJG; if (!G || G.dead) return;
-  const ev = bj_step(G.S);
+  const S = G.S, ev = bj_step(S);
   if (ev) {
-    G.last = ev;
-    if (ev.t === 'depart') { G.earned += 2; bja_depart(); } else if (ev.t === 'wait') bja_pop(); else bja_click();
-    bjRender();
-    setTimeout(bjRun, ev.t === 'depart' ? 420 : 170);
+    if (ev.t === 'board') {
+      const p = G.pts[0], belt = bjEl('belt'), slot = bjEl('slot' + ev.bay), tc = bjCenter(slot), bx = belt.offsetLeft + p[0], by = belt.offsetTop + p[1];
+      bjFly('<div class="ball" style="position:relative;width:100%;height:100%;background:' + bjCol(ev.col) + '"></div>', BJ_BD, BJ_BD, bx, by, 0, tc[0], tc[1], 0.9, 300, function () {
+        const v = G.vis[ev.bay]; if (v) { v.n++; bjSlot(ev.bay, true); bja_pop(); }
+      });
+      bjBelt();
+      setTimeout(bjRun, 120);
+    } else {
+      G.earned++;
+      setTimeout(function () {
+        const v = G.vis[ev.bay]; if (!v || v.id !== ev.id) return;
+        const slot = bjEl('slot' + ev.bay);
+        if (slot) {
+          const c = bjCenter(slot), gm = bjEl('gm'), l = document.createElement('div'); l.className = 'leave';
+          l.style.cssText = 'left:' + (c[0] - G.sw * 0.31) + 'px;top:' + (c[1] - G.sh * 0.46) + 'px;width:' + (G.sw * 0.62) + 'px;height:' + (G.sh * 0.92) + 'px';
+          l.innerHTML = bj_carSvg(bjCol(ev.col), BJS.skin, 3); gm.appendChild(l); setTimeout(function () { l.remove(); }, 520);
+          const pl = document.createElement('div'); pl.className = 'plus'; pl.textContent = '+1 🪙'; pl.style.cssText = 'left:' + (c[0] - 16) + 'px;top:' + (c[1] - 30) + 'px'; gm.appendChild(pl); setTimeout(function () { pl.remove(); }, 800);
+        }
+        G.vis[ev.bay] = null; bjSlot(ev.bay, false); bja_depart();
+      }, 230);
+      setTimeout(bjRun, 200);
+    }
     return;
   }
-  G.last = null;
-  const st = bj_status(G.S);
-  if (st === 'win') { bjRender(); setTimeout(bjWin, 300); }
-  else if (st === 'lose') { bjRender(); setTimeout(bjLose, 450); }
-  else { G.busy = false; bjRender(); }
+  const st = bj_status(S);
+  if (st === 'win') setTimeout(bjWin, 900);
+  else if (st === 'lose') setTimeout(bjLose, 700);
+  else setTimeout(function () { if (BJG === G) G.busy = false; }, 280);
 }
 function bjHint() {
   const G = BJG; if (!G || G.busy || G.over) return;
   if (BJS.coins < 20) { bja_blocked(); bjToast('عملاتك مش كفاية'); return; }
-  const sol = bj_solve(G.S, 25000);
-  if (!sol || !sol.length) { bjToast('الوضع ده مالوش حل. اضغط إعادة'); return; }
-  BJS.coins -= 20; bjSave('coins'); G.hint = sol[0]; bja_coin(); bjRender();
+  const id = bj_hint(G.S); if (id < 0) return;
+  BJS.coins -= 20; bjSave('coins'); bjEl('coinp').textContent = '🪙 ' + BJS.coins; bja_coin();
+  document.querySelectorAll('.car.hint').forEach(function (e) { e.classList.remove('hint'); });
+  const el = bjEl('car' + id); if (el) el.classList.add('hint');
+}
+function bjExtra() {
+  const G = BJG; if (!G || G.busy || G.over) return;
+  if (G.extra) { bjToast('استخدمت محطة إضافية في المرحلة دي'); return; }
+  if (BJS.coins < 40) { bja_blocked(); bjToast('عملاتك مش كفاية'); return; }
+  BJS.coins -= 40; bjSave('coins'); bjEl('coinp').textContent = '🪙 ' + BJS.coins;
+  G.extra = true; G.S.B++; G.S.bays.push(null); G.vis.push(null); bjSlotsBuild(); bja_coin();
+}
+function bjPull() {
+  const G = BJG; if (!G || G.busy || G.over) return;
+  const S = G.S;
+  if (bj_bayFor(S, S.q[S.qi]) >= 0) { bjToast('أول راكب هيركب لوحده'); return; }
+  let j = -1;
+  for (let i = S.qi + 1; i < S.q.length; i++) if (bj_bayFor(S, S.q[i]) >= 0) { j = i; break; }
+  if (j < 0) { bjToast('مفيش راكب مناسب لأتوبيس في المحطة'); return; }
+  if (BJS.coins < 30) { bja_blocked(); bjToast('عملاتك مش كفاية'); return; }
+  BJS.coins -= 30; bjSave('coins'); bjEl('coinp').textContent = '🪙 ' + BJS.coins; bja_coin();
+  const t = S.q[S.qi]; S.q[S.qi] = S.q[j]; S.q[j] = t;
+  G.balls[S.qi].style.background = bjCol(S.q[S.qi]); G.balls[j].style.background = bjCol(S.q[j]);
+  G.busy = true; bjRun();
 }
 function bjWin() {
   const G = BJG; if (!G) return; G.over = true; bja_fan();
-  const reward = 10 + G.earned + Math.floor(G.lv / 10) * 5;
+  const reward = 15 + G.earned + Math.floor(G.lv / 10) * 5;
   BJS.coins += reward; if (G.lv >= BJS.lvl) BJS.lvl = G.lv + 1;
-  bjSave('coins'); bjSave('lvl'); ['tip1', 'tip2', 'tip3'].forEach(function (k) { if (BJS[k]) bjSv(k, 1); });
-  const next = G.lv + 1, newCity = bjCity(next) !== bjCity(G.lv);
-  bjModal('<h3 style="text-align:center;font-size:26px">🎉 أحسنت!</h3><p class="mu" style="text-align:center">المرحلة ' + G.lv + ' خلصت<br><b style="color:var(--yl);font-size:22px">+' + reward + ' 🪙</b>' +
-    (newCity ? '<br>🏙️ مدينة جديدة: ' + BJ_CITIES[bjCity(next)].n : '') + '</p>' +
-    '<button class="btn" onclick="bjPlay(' + next + ')">المرحلة التالية ▶</button><button class="btn gh" onclick="bjHome()">الرئيسية</button>');
+  bjSave('coins'); bjSave('lvl'); [1, 2, 3].forEach(function (k) { if (BJS['tip' + k]) bjSv('tip' + k, 1); });
+  const next = G.lv + 1, newW = bjWorld(next) !== bjWorld(G.lv);
+  bjModal('<h3>🎉 أحسنت!</h3><p class="mu" style="text-align:center">المرحلة ' + G.lv + ' خلصت<br><b style="color:#e09b00;font-size:24px">+' + reward + ' 🪙</b>' +
+    (newW ? '<br>🌈 عالم جديد: ' + BJ_WORLDS[bjWorld(next)].n : '') + '</p>' +
+    '<button class="btn gr" onclick="bjPlay(' + next + ')">المرحلة التالية ▶</button><button class="btn gh" onclick="bjHome()">الرئيسية</button>');
 }
 function bjLose() {
   const G = BJG; if (!G) return; G.over = true; bja_bad();
-  const S = G.S, why = S.wait.length >= S.W ? 'صف الانتظار اتملا' : 'المحطة اتملت';
-  bjModal('<h3 style="text-align:center;font-size:24px">😵 الزحمة وقفت</h3><p class="mu" style="text-align:center">' + why + ' وماحدش قدر يتحرك.<br>جرّب ترتيب تاني، أو استخدم تلميح.</p>' +
+  bjModal('<h3>😵 المحطات اتملت</h3><p class="mu" style="text-align:center">أول راكب في الدور ملقاش أتوبيس بلونه.<br>جرّب ترتيب خروج تاني، أو استخدم تلميح.</p>' +
     '<button class="btn" onclick="bjPlay(' + G.lv + ')">🔄 حاول تاني</button><button class="btn gh" onclick="bjHome()">الرئيسية</button>');
 }
 
 // ---------- boot ----------
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () { });
 document.addEventListener('touchstart', function () { bja_ctx(); }, { once: true });
-window.addEventListener('resize', function () { if (BJG && !BJG.busy && !BJG.over) bjRender(); });
 bjHome();
 
 </script>
